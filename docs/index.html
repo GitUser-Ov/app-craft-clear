@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>澄日 · ClearDay V5C 在线试玩 — App Craft Clear</title>
+  <style>
+    :root {
+      --font-sans: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+      --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --desk-bg:
+        radial-gradient(62% 66% at 14% 20%, rgba(104, 168, 232, 0.32) 0%, transparent 68%),
+        radial-gradient(56% 58% at 86% 18%, rgba(238, 202, 168, 0.26) 0%, transparent 66%),
+        radial-gradient(58% 62% at 50% 88%, rgba(102, 192, 164, 0.22) 0%, transparent 68%),
+        #E6ECF2;
+      --ink-1: #141B24;
+      --ink-2: #4D5A6A;
+      --ink-3: #6F7C8C;
+      --accent: #0D6BCE;
+      --emerald: #0E825E;
+      --lg-rim: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(15,24,36,0.14) 44%, rgba(15,24,36,0.11) 60%, rgba(255,255,255,0.94) 100%);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-1);
+      background: var(--desk-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--sp-8) + env(safe-area-inset-top, 0px)) var(--sp-5) calc(var(--sp-8) + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: contain;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; background-image: var(--grain); opacity: 0.02; pointer-events: none; z-index: 0;
+    }
+    .wrap { position: relative; z-index: 1; width: 100%; max-width: 960px; display: flex; flex-direction: column; gap: var(--sp-6); }
+    .header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); }
+    .badge {
+      display: inline-flex; align-items: center; gap: var(--sp-2);
+      height: 34px; padding: 0 16px 1px; border-radius: 999px;
+      background: rgba(255,255,255,0.62);
+      backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(16,40,68,0.10);
+      font-size: 13px; font-weight: 600; color: var(--ink-1);
+      box-shadow: 0 6px 20px -10px rgba(14,34,58,0.16);
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    h1 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.22; }
+    .sub { font-size: 15.5px; color: var(--ink-2); max-width: 640px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: var(--sp-5); }
+    .card {
+      background: rgba(255,255,255,0.80);
+      backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(16,40,68,0.08);
+      border-radius: 20px;
+      padding: var(--sp-6);
+      box-shadow: 0 1px 2px rgba(16,40,68,0.04), 0 16px 36px -18px rgba(16,40,68,0.14);
+      display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-5);
+      transition: transform 200ms cubic-bezier(0.22,1,0.36,1), box-shadow 200ms ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(16,40,68,0.05), 0 22px 44px -18px rgba(16,40,68,0.18); }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+    .card-title { font-size: 20px; font-weight: 700; display: inline-flex; align-items: center; gap: var(--sp-2); }
+    .pill {
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(16,46,78,0.05); color: var(--ink-2); white-space: nowrap;
+    }
+    .tips { list-style: none; display: flex; flex-direction: column; gap: var(--sp-3); font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+    .tips li { display: flex; align-items: flex-start; gap: var(--sp-2); }
+    .tips svg { flex-shrink: 0; margin-top: 4px; color: var(--accent); }
+    .card-win .tips svg { color: var(--emerald); }
+    .lg-cta {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+      height: 46px; padding: 0 22px 1px; border-radius: 999px;
+      text-decoration: none; font-size: 15px; font-weight: 600; color: var(--ink-1);
+      background-color: rgba(255,255,255,0.52);
+      backdrop-filter: blur(24px) saturate(190%); -webkit-backdrop-filter: blur(24px) saturate(190%);
+      box-shadow: 0 1px 2px rgba(15,24,36,0.06), 0 10px 24px -12px rgba(15,24,36,0.20);
+      user-select: none; touch-action: manipulation;
+      transition: transform 140ms cubic-bezier(0.22,1,0.36,1), background-color 180ms ease, box-shadow 180ms ease;
+    }
+    .lg-cta::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: var(--lg-rim);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .lg-cta:hover {
+      background-color: rgba(255,255,255,0.72);
+      background-image: radial-gradient(140px circle at var(--mx, 50%) var(--my, 20%), rgba(112, 188, 255, 0.42) 0%, transparent 72%);
+      box-shadow: 0 2px 4px rgba(15,24,36,0.07), 0 14px 28px -12px rgba(14,104,204,0.28);
+    }
+    .card-win .lg-cta:hover {
+      background-image: radial-gradient(140px circle at var(--mx, 50%) var(--my, 20%), rgba(92, 224, 178, 0.40) 0%, transparent 72%);
+      box-shadow: 0 2px 4px rgba(12,46,36,0.07), 0 14px 28px -12px rgba(14,134,96,0.26);
+    }
+    .lg-cta:active { transform: scale(0.97); }
+    .lg-cta svg { transform: translateX(1px); color: var(--accent); }
+    .card-win .lg-cta svg { color: var(--emerald); }
+    .foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3);
+      font-size: 13.5px; color: var(--ink-3);
+    }
+    .foot a {
+      color: var(--ink-1); font-weight: 500; text-decoration: none;
+      padding: 7px 14px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.62); border: 1px solid rgba(16,40,68,0.09);
+      transition: background 160ms ease;
+    }
+    .foot a:hover { background: rgba(255,255,255,0.86); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div class="badge"><span class="badge-dot"></span><span>App Craft Clear · 澄日 V5C 在线试玩</span></div>
+      <h1>表镜无色液态玻璃 × 4/8px 视觉对齐体验</h1>
+      <p class="sub">清透克制、久看不累。直接点开手机端或电脑端，亲手试试悬停亮光表镜按钮、语音速记渐显出字、象限水球折射与 4-4-6 柔光呼吸环。</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              iPhone 手机端
+            </h2>
+            <span class="pill">393 × 852 真机比例</span>
+          </div>
+          <ul class="tips">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>切换底部<strong>无色表镜悬浮胶囊</strong>，体验安静内容卡片与顶层液态玻璃严格分家</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>切到<strong>象限</strong>拖动水球看实时折射，切到<strong>速记</strong>点重播看文字渐显合焦</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>点右上角设置图标，随时切换<strong>深色空灵态</strong>、通透度与<strong>降低透明度</strong></span></li>
+          </ul>
+        </div>
+        <a class="lg-cta" href="./iphone.html">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          <span>进入 iPhone 版试玩</span>
+        </a>
+      </article>
+
+      <article class="card card-win">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Windows 11 桌面端
+            </h2>
+            <span class="pill">毛玻璃侧栏 × 单轴对齐</span>
+          </div>
+          <ul class="tips">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>把鼠标划过<strong>开始 25 分钟专注</strong>，观察平时透明、触碰才亮的蓝光表镜棱边</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>查看<strong>7 行单轴对齐待办</strong>，勾选触发翡翠星花，点击行体验 0.20s 零重影详情</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>切到<strong>专注</strong>打开 <strong>4-4-6 呼吸放松</strong>，体验三层蓝青光环与发光小水珠</span></li>
+          </ul>
+        </div>
+        <a class="lg-cta" href="./windows.html">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          <span>进入 Windows 11 版试玩</span>
+        </a>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <a href="https://github.com/GitUser-Ov/app-craft-clear" target="_blank" rel="noopener noreferrer">GitHub 规则包 · app-craft-clear</a>
+      <a href="https://gituser-ov.github.io/app-craft-pro/" target="_blank" rel="noopener noreferrer">想要更炫彩？去试玩姐妹版 app-craft-pro (V3)</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll(".lg-cta").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+        el.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+      });
+    });
+  </script>
+</body>
+</html>

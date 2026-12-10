@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-reduce-transparency="false" data-show-physics="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>[V5C 表镜无色玻] 澄日 · ClearDay V5 — 自然天光 × 彩色透镜 × 液态玻璃控件</title>
+  <style>
+    :root {
+      --font-sans: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+
+      /* === Strict 4pt / 8pt Spatial Rhythm Tokens === */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+
+      /* Live Liquid Glass Tint Factor (0 = Ultra Clear, 0.30 = Default Crystal, 1 = Tinted) */
+      --lg-tint: 0.30;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+      /* === Gallery Skylight Air Background (NO AI CG ribbons, NO purple, NO 0.88 neon blobs!) === */
+      --studio-bg:
+        radial-gradient(66% 56% at 18% 16%, rgba(120, 178, 232, 0.26) 0%, transparent 68%),
+        radial-gradient(60% 52% at 84% 18%, rgba(238, 206, 174, 0.22) 0%, transparent 68%),
+        radial-gradient(64% 58% at 62% 88%, rgba(116, 196, 170, 0.16) 0%, transparent 70%),
+        #ECEFF3;
+      --app-bg:
+        radial-gradient(88% 46% at 14% 8%, rgba(102, 168, 230, 0.30) 0%, transparent 72%),
+        radial-gradient(78% 42% at 92% 16%, rgba(240, 202, 164, 0.24) 0%, transparent 70%),
+        radial-gradient(86% 48% at 24% 68%, rgba(102, 192, 164, 0.17) 0%, transparent 72%),
+        radial-gradient(76% 40% at 84% 92%, rgba(112, 174, 234, 0.22) 0%, transparent 70%),
+        #F3F5F8;
+
+      /* === Z1 Quiet Frosted Reading Surface (Zero double borders, dual-layer studio shadow) === */
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(16, 36, 58, 0.068);
+      --card-shadow:
+        0 1px 2px rgba(16, 36, 58, 0.04),
+        0 12px 28px -14px rgba(16, 36, 58, 0.09);
+      --inner-tint: rgba(18, 46, 76, 0.036);
+
+      /* === Z1.5 Restrained Colored Optical Lens Hero Card (V3 signature, -55% softer concentration!) === */
+      --lens-hero-bg:
+        radial-gradient(112% 110% at 14% 92%, rgba(44, 172, 136, 0.20) 0%, rgba(72, 194, 160, 0.07) 48%, transparent 80%),
+        radial-gradient(104% 100% at 88% 12%, rgba(56, 144, 232, 0.24) 0%, rgba(108, 180, 244, 0.08) 50%, transparent 80%),
+        radial-gradient(80% 72% at 54% 8%, rgba(244, 198, 152, 0.14) 0%, transparent 72%),
+        linear-gradient(164deg, rgba(255, 255, 255, 0.76) 0%, rgba(246, 251, 255, 0.56) 52%, rgba(255, 255, 255, 0.72) 100%);
+      --lens-hero-shadow:
+        0 0 0 0.75px rgba(255, 255, 255, 0.88),
+        0 0 0 1.25px rgba(24, 92, 164, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1.5px 3px rgba(56, 148, 224, 0.16),
+        0 18px 40px -18px rgba(28, 114, 192, 0.22),
+        0 4px 12px -4px rgba(16, 40, 68, 0.06);
+
+      /* === Z2 Transient Frosted Glass Sheets === */
+      --sheet-bg: rgba(246, 249, 252, 0.86);
+      --scrim: rgba(14, 22, 34, 0.28);
+
+      /* === Z3 Editorial Smoked Crystal & Optical-Edge Liquid Glass (Scheme B, zero Aero bubble) === */
+      --lg-track-bg: rgba(15, 23, 34, 0.048);
+      --lg-track-shadow: inset 0 1px 1.5px rgba(15, 23, 34, 0.055);
+
+      --lg-thumb-bg: rgba(255, 255, 255, 0.78);
+      --lg-thumb-bg-h: rgba(255, 255, 255, 0.90);
+      --lg-thumb-shadow:
+        0 1px 2px rgba(15, 23, 34, 0.06),
+        0 4px 12px -4px rgba(15, 23, 34, 0.09);
+      --lg-rim-neutral: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(15,23,34,0.07) 44%, rgba(15,23,34,0.09) 60%, rgba(255,255,255,0.84) 100%);
+      --lg-clear-glow: rgba(255, 255, 255, 0.72);
+
+      --lg-wake-bg: linear-gradient(90deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.72) 50%, rgba(255,255,255,0.14) 100%);
+
+      --lg-chrome-bg: rgba(255, 255, 255, calc(0.64 + var(--lg-tint) * 0.30));
+      --lg-chrome-blur: calc(20px + var(--lg-tint) * 14px);
+      --lg-chrome-shadow:
+        0 2px 6px rgba(15, 23, 34, 0.055),
+        0 14px 32px -12px rgba(15, 23, 34, 0.14);
+
+      --lg-accent-bg: rgba(255, 255, 255, 0.46);
+      --lg-accent-bg-h: rgba(255, 255, 255, 0.66);
+      --lg-accent-ink: #141C26;
+      --lg-accent-ico: #0D6BCE;
+      --lg-accent-glow: rgba(120, 192, 255, 0.36);
+      --lg-accent-shadow:
+        0 1px 2px rgba(15, 24, 36, 0.055),
+        0 8px 22px -12px rgba(15, 24, 36, 0.16);
+      --lg-accent-shadow-h:
+        0 2px 4px rgba(15, 24, 36, 0.06),
+        0 12px 26px -12px rgba(14, 104, 204, 0.24);
+      --lg-rim-accent: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(15,24,36,0.14) 44%, rgba(15,24,36,0.11) 60%, rgba(255,255,255,0.94) 100%);
+
+      --lg-emerald-bg: rgba(255, 255, 255, 0.50);
+      --lg-emerald-bg-h: rgba(255, 255, 255, 0.68);
+      --lg-emerald-ink: #0B4D39;
+      --lg-emerald-dot: #0E9468;
+      --lg-emerald-glow: rgba(104, 232, 186, 0.34);
+      --lg-emerald-shadow:
+        0 1px 2px rgba(12, 46, 36, 0.055),
+        0 8px 22px -12px rgba(14, 134, 96, 0.18);
+      --lg-rim-emerald: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(14,134,96,0.26) 44%, rgba(14,134,96,0.16) 60%, rgba(255,255,255,0.92) 100%);
+
+      /* Ink Tokens (3 stepped neutral tones, >= 4.5:1 floor on primary/secondary) */
+      --ink-1: #141B24;
+      --ink-2: #4E5B6B;
+      --ink-3: #6F7C8C;
+      --sep: rgba(16, 36, 58, 0.08);
+      --accent: #0E6CD0;
+      --accent-soft: rgba(14, 108, 208, 0.10);
+      --emerald: #0F845F;
+      --emerald-soft: rgba(15, 132, 95, 0.11);
+      --danger: #CE342B;
+      --edge-rgb: 241, 244, 248;
+
+      --hw-frame: linear-gradient(155deg, #ECE8E2 0%, #C6C1B8 22%, #E2DED7 48%, #B4AFA6 74%, #DBD7D0 92%, #ABA69D 100%);
+      --hw-btn: linear-gradient(180deg, #DBD7D0 0%, #ACA79E 52%, #C9C5BD 100%);
+      --hw-shadow:
+        0 44px 96px -26px rgba(16, 32, 52, 0.28),
+        0 14px 32px -14px rgba(16, 32, 52, 0.15),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.90),
+        inset 0 -1.5px 1.8px rgba(82, 78, 72, 0.36);
+      --surface-input: rgba(255, 255, 255, 0.90);
+      --snack-bg: rgba(20, 27, 36, 0.92);
+      --snack-ink: #F4F7FA;
+    }
+
+    [data-theme="dark"] {
+      --studio-bg:
+        radial-gradient(64% 56% at 18% 16%, rgba(42, 114, 196, 0.16) 0%, transparent 68%),
+        radial-gradient(60% 52% at 84% 84%, rgba(28, 136, 104, 0.12) 0%, transparent 68%),
+        #090C11;
+      --app-bg:
+        radial-gradient(88% 46% at 14% 8%, rgba(46, 122, 208, 0.20) 0%, transparent 72%),
+        radial-gradient(76% 40% at 90% 18%, rgba(192, 138, 92, 0.10) 0%, transparent 70%),
+        radial-gradient(82% 48% at 24% 72%, rgba(28, 146, 112, 0.13) 0%, transparent 72%),
+        #0C1016;
+
+      --card-bg: rgba(24, 30, 39, 0.76);
+      --card-border: rgba(220, 234, 250, 0.09);
+      --card-shadow: 0 8px 26px -12px rgba(0, 0, 0, 0.56);
+      --inner-tint: rgba(255, 255, 255, 0.036);
+
+      --lens-hero-bg:
+        radial-gradient(110% 108% at 14% 92%, rgba(36, 168, 128, 0.22) 0%, transparent 76%),
+        radial-gradient(104% 100% at 88% 12%, rgba(56, 144, 236, 0.26) 0%, transparent 76%),
+        linear-gradient(164deg, rgba(32, 42, 56, 0.78) 0%, rgba(20, 27, 37, 0.66) 55%, rgba(28, 38, 50, 0.76) 100%);
+      --lens-hero-shadow:
+        0 0 0 0.75px rgba(200, 226, 252, 0.18),
+        inset 0 1.4px 0 rgba(228, 242, 255, 0.28),
+        inset 0 -1.6px 3px rgba(82, 174, 252, 0.22),
+        0 20px 44px -16px rgba(0, 0, 0, 0.68);
+
+      --sheet-bg: rgba(22, 28, 36, 0.88);
+      --scrim: rgba(0, 0, 0, 0.54);
+
+      --lg-track-bg: rgba(255, 255, 255, 0.06);
+      --lg-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.40);
+
+      --lg-thumb-bg: rgba(255, 255, 255, 0.105);
+      --lg-thumb-bg-h: rgba(255, 255, 255, 0.155);
+      --lg-thumb-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.56);
+      --lg-rim-neutral: linear-gradient(135deg, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.07) 40%, rgba(255,255,255,0.02) 64%, rgba(255,255,255,0.22) 100%);
+      --lg-clear-glow: rgba(255, 255, 255, 0.16);
+
+      --lg-accent-bg: rgba(255, 255, 255, 0.055);
+      --lg-accent-bg-h: rgba(255, 255, 255, 0.105);
+      --lg-accent-ink: #EEF3F8;
+      --lg-accent-ico: #64B8FF;
+      --lg-accent-glow: rgba(126, 196, 255, 0.24);
+      --lg-accent-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.54);
+      --lg-accent-shadow-h: 0 12px 28px -10px rgba(10, 72, 146, 0.52);
+      --lg-rim-accent: linear-gradient(135deg, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0.06) 42%, rgba(255,255,255,0.02) 64%, rgba(255,255,255,0.24) 100%);
+
+      --lg-emerald-bg: rgba(255, 255, 255, 0.068);
+      --lg-emerald-bg-h: rgba(255, 255, 255, 0.115);
+      --lg-emerald-ink: #DDFDF1;
+      --lg-emerald-dot: #48E2AB;
+      --lg-emerald-glow: rgba(98, 236, 188, 0.22);
+      --lg-emerald-shadow: 0 10px 24px -10px rgba(4, 48, 34, 0.52);
+      --lg-rim-emerald: linear-gradient(135deg, rgba(210,255,238,0.52) 0%, rgba(112,234,192,0.14) 42%, rgba(112,234,192,0.04) 64%, rgba(192,250,230,0.24) 100%);
+
+      --lg-wake-bg: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.04) 100%);
+
+      --lg-chrome-bg: rgba(26, 32, 42, calc(0.58 + var(--lg-tint) * 0.32));
+      --lg-chrome-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.72);
+
+      --ink-1: #F2F5F9;
+      --ink-2: #A6B2C0;
+      --ink-3: #7A8694;
+      --sep: rgba(216, 232, 248, 0.09);
+      --accent: #56AEFF;
+      --accent-soft: rgba(86, 174, 255, 0.16);
+      --emerald: #38D29B;
+      --emerald-soft: rgba(56, 210, 155, 0.15);
+      --danger: #FF6E66;
+      --edge-rgb: 12, 16, 22;
+
+      --hw-frame: linear-gradient(155deg, #434952 0%, #1E2228 22%, #333840 48%, #15181D 74%, #2D323A 92%, #13161B 100%);
+      --hw-btn: linear-gradient(180deg, #3A3F47 0%, #1C2026 52%, #2F343C 100%);
+      --surface-input: rgba(34, 42, 54, 0.92);
+      --snack-bg: rgba(24, 34, 46, 0.88);
+      --snack-ink: #F2F6FA;
+    }
+
+    [data-reduce-transparency="true"] {
+      --lg-chrome-blur: 0px;
+      --card-bg: #FFFFFF; --lens-hero-bg: #FFFFFF; --lg-chrome-bg: #FFFFFF; --lg-thumb-bg: #FFFFFF; --sheet-bg: #F3F5F8;
+      --lg-accent-bg: #0E6CD0; --lg-accent-ink: #FFFFFF; --lg-emerald-bg: #0F845F; --lg-emerald-ink: #FFFFFF; --lg-emerald-dot: #FFFFFF;
+    }
+    [data-theme="dark"][data-reduce-transparency="true"] {
+      --card-bg: #181E27; --lens-hero-bg: #181E27; --lg-chrome-bg: #1F2733; --lg-thumb-bg: #2A3444; --sheet-bg: #141922;
+    }
+
+    /* === L0 Base Detox === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100dvh; overflow: hidden;
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none; color: var(--ink-1); background: var(--studio-bg);
+    }
+    body { display: flex; align-items: center; justify-content: center; padding: var(--sp-4); }
+    button, nav, header, [role="button"], [role="tab"] {
+      font-family: var(--font-sans); -webkit-user-select: none; user-select: none; touch-action: manipulation;
+    }
+    input[type="text"] {
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.4; color: var(--ink-1);
+      background: var(--surface-input); border: 1px solid var(--sep); outline: none; -webkit-appearance: none;
+    }
+    .press { cursor: pointer; transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms ease; }
+    .press:active { transform: scale(0.955); }
+
+    /* === Frosted Matte Card Primitive (with tactile 2.2% grain) === */
+    .frost {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+    }
+    .frost::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background-image: var(--grain); opacity: 0.022; mix-blend-mode: overlay; pointer-events: none;
+    }
+    .frost > * { position: relative; z-index: 1; }
+
+    /* === Z3 Editorial Optical-Edge Liquid Glass Primitives (45deg mask-composite razor rim) === */
+    .lg-glass::before, .lg-thumb::before, .tab-thumb::before, .lg-btn-clear::before, .lg-btn-accent::before, .sp-lens::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+      background: var(--lg-rim-neutral);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+    }
+    .lg-glass {
+      position: relative;
+      background-color: var(--lg-chrome-bg);
+      backdrop-filter: blur(var(--lg-chrome-blur)) saturate(165%);
+      -webkit-backdrop-filter: blur(var(--lg-chrome-blur)) saturate(165%);
+      box-shadow: var(--lg-chrome-shadow);
+      border: none; color: var(--ink-1);
+    }
+    .lg-glass > * { position: relative; z-index: 1; }
+
+    /* Prominent Smoked Crystal Glass Button (Scheme B + dynamic pointer specular tracking) */
+    .lg-btn-accent {
+      position: relative; overflow: hidden; border: none; border-radius: 999px;
+      height: 44px; padding: 0 22px 1px;
+      background-color: var(--lg-accent-bg);
+      box-shadow: var(--lg-accent-shadow);
+      backdrop-filter: blur(24px) saturate(190%); -webkit-backdrop-filter: blur(24px) saturate(190%);
+      color: var(--lg-accent-ink); font-size: 14px; font-weight: 500; letter-spacing: 0.01em; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+      white-space: nowrap; flex-shrink: 0; cursor: pointer;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 200ms ease;
+    }
+    .lg-btn-accent::before { background: var(--lg-rim-accent); }
+    .lg-btn-accent svg { color: var(--lg-accent-ico); }
+    .lg-btn-accent:hover {
+      background-color: var(--lg-accent-bg-h); box-shadow: var(--lg-accent-shadow-h);
+      background-image: radial-gradient(112px circle at var(--mx, 50%) var(--my, 20%), var(--lg-accent-glow) 0%, transparent 72%);
+    }
+    .lg-btn-accent:active { transform: scale(0.965); }
+    .lg-btn-accent.is-run { background-color: var(--lg-emerald-bg); box-shadow: var(--lg-emerald-shadow); color: var(--lg-emerald-ink); }
+    .lg-btn-accent.is-run::before { background: var(--lg-rim-emerald); }
+    .lg-btn-accent.is-run:hover {
+      background-color: var(--lg-emerald-bg-h);
+      background-image: radial-gradient(112px circle at var(--mx, 50%) var(--my, 20%), var(--lg-emerald-glow) 0%, transparent 72%);
+    }
+    .lg-btn-accent.has-ico.is-run svg { display: none; }
+    .lg-btn-accent.has-ico.is-run::after {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lg-emerald-dot);
+      box-shadow: 0 0 8px var(--lg-emerald-dot); order: -1; flex-shrink: 0;
+      animation: runPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes runPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.82); } }
+    .lg-btn-accent.is-sm { height: 34px; padding: 0 16px 1px; font-size: 13px; }
+    .lg-btn-accent.has-ico { padding-left: 16px; }
+
+    /* Secondary Clear Optical-Edge Pill Button */
+    .lg-btn-clear {
+      position: relative; overflow: hidden; border: none; border-radius: 999px;
+      height: 32px; padding: 0 14px 1px;
+      background-color: var(--lg-thumb-bg); box-shadow: var(--lg-thumb-shadow);
+      backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+      color: var(--ink-1); font-size: 12px; font-weight: 500; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      white-space: nowrap; flex-shrink: 0; cursor: pointer;
+      transition: transform 130ms cubic-bezier(0.22,1,0.36,1), background-color 180ms ease;
+    }
+    .lg-btn-clear:hover {
+      background-color: var(--lg-thumb-bg-h);
+      background-image: radial-gradient(96px circle at var(--mx, 50%) var(--my, 20%), var(--lg-clear-glow) 0%, transparent 70%);
+    }
+    .lg-btn-clear:active { transform: scale(0.965); }
+
+    /* Sculpted Liquid Glass Segmented Control (with Plateau-Rayleigh wake trail!) */
+    .lg-seg {
+      position: relative; width: 100%; padding: 4px; border-radius: 999px;
+      background: var(--lg-track-bg); box-shadow: var(--lg-track-shadow);
+      display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden;
+    }
+    .lg-seg.is-2 { grid-template-columns: repeat(2, 1fr); width: 208px; }
+    .lg-wake {
+      position: absolute; top: 4px; left: 4px; height: calc(100% - 8px); border-radius: 999px;
+      background: var(--lg-wake-bg); opacity: 0; pointer-events: none; z-index: 1;
+      will-change: transform, width, opacity;
+    }
+    .lg-thumb {
+      position: absolute; top: 4px; left: 4px; height: calc(100% - 8px); border-radius: 999px;
+      background: var(--lg-thumb-bg); box-shadow: var(--lg-thumb-shadow);
+      backdrop-filter: blur(14px) saturate(210%); -webkit-backdrop-filter: blur(14px) saturate(210%);
+      pointer-events: none; z-index: 2; will-change: transform, width; transform-origin: center;
+    }
+    .lg-seg-btn {
+      position: relative; z-index: 3; height: 32px; border: none; background: transparent;
+      font-size: 12px; font-weight: 500; color: var(--ink-2); cursor: pointer;
+      white-space: nowrap; padding-bottom: 1px; transition: color 160ms ease;
+    }
+    .lg-seg-btn.is-on { color: var(--ink-1); font-weight: 600; }
+
+    /* === iPhone 16 Pro Natural Titanium Hardware === */
+    .iphone {
+      position: relative; width: 419px; height: 878px; padding: 13px;
+      border-radius: 60px; background: var(--hw-frame); box-shadow: var(--hw-shadow);
+      flex-shrink: 0; transform-origin: center;
+    }
+    .iphone::before { content: ""; position: absolute; inset: 3px; border-radius: 57px; border: 1px solid rgba(255,255,255,0.46); pointer-events: none; }
+    .hw-b { position: absolute; border-radius: 2px; background: var(--hw-btn); pointer-events: none; }
+    .hb1 { left: -3px; top: 164px; width: 3px; height: 28px; }
+    .hb2 { left: -3px; top: 214px; width: 3px; height: 54px; }
+    .hb3 { left: -3px; top: 282px; width: 3px; height: 54px; }
+    .hb4 { right: -3px; top: 238px; width: 3px; height: 82px; }
+
+    .screen {
+      position: relative; width: 100%; height: 100%; border-radius: 48px; overflow: hidden;
+      background: var(--app-bg); box-shadow: 0 0 0 3px #07090D; isolation: isolate;
+    }
+    .screen::before {
+      content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.018;
+      pointer-events: none; z-index: 0;
+    }
+
+    .status {
+      position: absolute; top: 0; left: 0; right: 0; height: 52px; padding: 14px 28px 0;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      z-index: 90; pointer-events: none; font-size: 14px; font-weight: 600; color: var(--ink-1);
+    }
+    .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 122px; height: 35px; border-radius: 999px; background: #06070A; display: flex; align-items: center; justify-content: flex-end; padding-right: 11px; }
+    .cam { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #2F4D75 0%, #0D1624 60%, #04060A 100%); }
+
+    /* Soft Scroll Edge Feather */
+    .edge-t {
+      position: absolute; top: 0; left: 0; right: 0; height: 104px; z-index: 30; pointer-events: none;
+      background: linear-gradient(180deg, rgba(var(--edge-rgb), 0.94) 0%, rgba(var(--edge-rgb), 0) 100%);
+      opacity: 0; transition: opacity 180ms ease;
+    }
+    .edge-t.is-on { opacity: 1; }
+    .edge-b {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 112px; z-index: 30; pointer-events: none;
+      background: linear-gradient(0deg, rgba(var(--edge-rgb), 0.90) 0%, rgba(var(--edge-rgb), 0) 100%);
+    }
+
+    /* Z3 Floating Liquid Glass Top Controls */
+    .top-bar {
+      position: absolute; top: calc(56px + var(--sat)); left: 0; right: 0; height: 36px;
+      padding: 0 var(--sp-5); display: flex; align-items: center; justify-content: space-between;
+      z-index: 42; pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+    .top-date-pill {
+      height: 36px; padding: 0 14px 1px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer;
+    }
+    .top-date-pill.is-pulse { transform: scale(1.07); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: none; }
+    .top-date-pill.is-run .live-dot { display: inline-block; }
+    .top-ico { width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .sticky-pill {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -44%) scale(0.92);
+      height: 32px; padding: 0 16px 1px; border-radius: 999px;
+      display: inline-flex; align-items: center; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none !important; transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sticky-pill.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    /* Main Scroll Host (Strict 20px left/right Swiss alignment baseline) */
+    .app-main { position: relative; z-index: 2; width: 100%; height: 100%; transform-origin: center top; overflow: hidden; }
+    .host {
+      width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain;
+      padding: calc(108px + var(--sat)) var(--sp-5) calc(108px + var(--sab));
+      scrollbar-width: none;
+    }
+    .host::-webkit-scrollbar { display: none; }
+    .pane { display: none; }
+    .pane.is-on { display: block; animation: pIn 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes pIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Unified Bold Page Heading (Inverse line-height 1.18, tight tracking -0.025em) */
+    .pg-hd { margin-bottom: var(--sp-4); }
+    .pg-kick { font-size: 12px; font-weight: 500; line-height: 1.33; letter-spacing: 0.02em; color: var(--ink-2); margin-bottom: var(--sp-1); }
+    .pg-title { font-size: 28px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; margin-left: -1px; }
+
+    /* Z1.5 Signature Restrained Colored Optical Lens Hero Card (24px outer radius, 20px uniform padding) */
+    .hero-lens {
+      position: relative; border-radius: 24px; padding: var(--sp-5);
+      background: var(--lens-hero-bg);
+      backdrop-filter: blur(28px) saturate(165%); -webkit-backdrop-filter: blur(28px) saturate(165%);
+      box-shadow: var(--lens-hero-shadow);
+    }
+    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+    .hero-lbl { font-size: 12px; font-weight: 500; line-height: 1.33; letter-spacing: 0.02em; color: var(--ink-2); }
+    /* Optical side-bearing nudge: margin-left -2px aligns curved '2' dead-flush with label above! */
+    .hero-num-line { display: flex; align-items: baseline; gap: 6px; margin-top: var(--sp-2); margin-left: -2px; }
+    .hero-num { font-size: 56px; font-weight: 400; line-height: 1.0; letter-spacing: -0.04em; color: var(--ink-1); display: inline-flex; }
+    .hero-unit { font-size: 16px; font-weight: 500; color: var(--ink-2); }
+    .hero-foot {
+      margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--sep);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3);
+    }
+    .hf-cell span { display: block; font-size: 11px; font-weight: 500; line-height: 1.3; letter-spacing: 0.02em; color: var(--ink-3); }
+    .hf-cell strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--ink-1); margin-top: var(--sp-1); }
+
+    .optic-slot { display: inline-block; height: 1em; overflow: hidden; line-height: 1em; }
+    .optic-reel { display: flex; flex-direction: column; transition: transform 340ms cubic-bezier(0.22,1,0.36,1), filter 160ms ease; }
+    .optic-reel.is-blur { filter: blur(1.2px); }
+    .optic-reel span { height: 1em; display: block; text-align: center; }
+
+    /* Section Header: Gestalt Outer Gap 24px vs Inner Gap 8px (3:1 contrast!) */
+    .sec-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: var(--sp-6) 0 var(--sp-2); padding: 0 2px;
+      font-size: 12px; font-weight: 600; line-height: 1.33; letter-spacing: 0.03em; color: var(--ink-2);
+    }
+
+    /* Spotlight Up-Next Card (20px radius, 16px pad, left text axis cleanly separated from icon) */
+    .spot-card {
+      border-radius: 20px; padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-5);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4);
+      cursor: pointer;
+    }
+    .spot-left { flex: 1; min-width: 0; border-left: 3px solid var(--accent); padding-left: var(--sp-3); }
+    .spot-tag { font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: 0.02em; color: var(--accent); }
+    .spot-title { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink-1); margin-top: var(--sp-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .spot-sub { font-size: 12px; line-height: 1.33; color: var(--ink-3); margin-top: var(--sp-1); }
+    .spot-play { width: 40px; height: 40px; padding: 0; }
+
+    /* Reading Group Card (20px radius, zero nested borders — inset hairline aligned to text start at 48px!) */
+    .group-card { border-radius: 20px; overflow: hidden; }
+    .sw-row { position: relative; overflow: hidden; transition: height 200ms ease, opacity 180ms ease; }
+    .sw-row + .sw-row::before { content: ""; position: absolute; top: 0; left: 48px; right: var(--sp-4); height: 1px; background: var(--sep); z-index: 3; }
+    .sw-acts { position: absolute; inset: 0 0 0 auto; width: 80px; background: var(--danger); display: flex; opacity: 0; transition: opacity 120ms ease; }
+    .sw-row.is-rev .sw-acts { opacity: 1; }
+    .sw-del { width: 100%; border: none; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .t-row {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: var(--sp-3);
+      padding: var(--sp-3) var(--sp-4); cursor: pointer; touch-action: pan-y;
+    }
+    /* Fixed 20x20 icon slot locks every row's text axis to exact 48px (16 + 20 + 12) */
+    .chk {
+      position: relative; width: 20px; height: 20px; border: none; background: transparent;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
+    }
+    .chk-r {
+      width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink-3);
+      display: inline-flex; align-items: center; justify-content: center; transition: all 160ms cubic-bezier(0.22,1.3,0.36,1);
+    }
+    .chk-r svg { opacity: 0; transform: scale(0.5); transition: all 140ms ease; }
+    .t-row.is-done .chk-r { background: var(--emerald); border-color: var(--emerald); }
+    .t-row.is-done .chk-r svg { opacity: 1; transform: scale(1); }
+    .t-body { flex: 1; min-width: 0; }
+    .t-name { font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--ink-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t-row.is-done .t-name { opacity: 0.46; color: var(--ink-2); }
+    .t-meta { font-size: 12px; line-height: 1.33; color: var(--ink-3); margin-top: 2px; display: flex; align-items: center; gap: var(--sp-2); }
+    .t-time { font-size: 12px; font-weight: 500; color: var(--ink-3); text-align: right; flex-shrink: 0; }
+    .done-tag { padding: 1px 8px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald); font-size: 11px; font-weight: 500; }
+    .spark { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: var(--emerald); pointer-events: none; animation: spO 400ms cubic-bezier(0.16,1,0.3,1) forwards; }
+    @keyframes spO { 0% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(0.2); } }
+
+    .sc-row { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); }
+    .sc-row + .sc-row { border-top: 1px solid var(--sep); }
+    .sc-t { width: 40px; font-size: 12px; font-weight: 500; color: var(--ink-3); flex-shrink: 0; }
+    .sc-bar { width: 3px; height: 28px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }
+    .sc-bar.em { background: var(--emerald); }
+    .sc-bar.sl { background: var(--ink-3); opacity: 0.48; }
+
+    /* Tab 1: Quadrant (Concentric radius: 24px card - 12px pad = 12px? 24px card, 12px pad -> 14px inner; ZERO double border!) */
+    .pad-card { border-radius: 24px; padding: var(--sp-4); margin-bottom: var(--sp-4); }
+    .c-hd { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--sp-3); padding: 0 var(--sp-1); }
+    .c-hd-t { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .c-hd-v { font-size: 12px; font-weight: 600; color: var(--accent); }
+    .stage { position: relative; width: 100%; height: 224px; border-radius: 12px; background: var(--inner-tint); overflow: hidden; }
+    .r-stage { width: 100%; height: 64px; border-radius: 12px; background: var(--inner-tint); overflow: hidden; }
+    #quadCanvas, #rulerCanvas, #waveCanvas, #dialCanvas { width: 100%; height: 100%; display: block; }
+    #quadCanvas, #rulerCanvas { cursor: grab; touch-action: none; }
+    .phys { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 999px; background: var(--card-bg); font-size: 10px; color: var(--ink-2); display: none; pointer-events: none; }
+    [data-show-physics="true"] .phys { display: inline-flex; }
+
+    /* Tab 2: Quick Notes */
+    .compose { border-radius: 16px; padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); margin-bottom: var(--sp-4); display: flex; align-items: center; gap: var(--sp-2); }
+    .compose input { flex: 1; border: none; background: transparent; min-width: 0; }
+    .voice-card { border-radius: 24px; padding: var(--sp-5); margin-bottom: var(--sp-4); }
+    .v-q { font-size: 15px; line-height: 1.6; min-height: 72px; margin: var(--sp-3) 0; }
+    .v-c { display: inline-block; opacity: 0; filter: blur(3px); transition: all 200ms ease; }
+    .v-c.in { opacity: 1; filter: blur(0); }
+    .n-row { padding: var(--sp-4); }
+    .n-row + .n-row { border-top: 1px solid var(--sep); }
+
+    /* Tab 3: Sculpted Glass 24h Watch Dial */
+    .dial-card { border-radius: 24px; padding: var(--sp-5); display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); }
+
+    /* Z3 Floating Bottom Liquid Glass Capsule Tab Bar + Detached '+' FAB */
+    .dock {
+      position: absolute; left: var(--sp-5); right: var(--sp-5); bottom: calc(var(--sp-5) + var(--sab));
+      display: flex; align-items: center; gap: var(--sp-3); z-index: 44;
+    }
+    .tab-bar {
+      flex: 1; height: 56px; padding: 4px; border-radius: 999px;
+      display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; overflow: hidden;
+    }
+    .tab-wake {
+      position: absolute !important; top: 4px; left: 4px; height: 48px; border-radius: 999px;
+      background: var(--lg-wake-bg); opacity: 0; pointer-events: none; z-index: 1 !important;
+    }
+    .tab-thumb {
+      position: absolute !important; top: 4px; left: 4px; height: 48px; border-radius: 999px;
+      background: var(--lg-thumb-bg); box-shadow: var(--lg-thumb-shadow);
+      pointer-events: none; z-index: 2 !important; will-change: transform, width; transform-origin: center;
+    }
+    .tab-btn {
+      position: relative; z-index: 3 !important; height: 48px; border: none; background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: var(--ink-2); font-size: 10px; font-weight: 500; cursor: pointer;
+    }
+    .tab-btn.is-on { color: var(--accent); font-weight: 600; }
+    .fab { width: 56px; height: 56px; border-radius: 999px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 132px; height: 4px; border-radius: 999px; background: var(--ink-1); opacity: 0.2; z-index: 65; pointer-events: none; }
+
+    /* 0.20s Zero-Ghosting In-Place Detail */
+    .detail { position: absolute; inset: 0; z-index: 50; background: var(--app-bg); visibility: hidden; pointer-events: none; overflow: hidden; }
+    .detail.is-on { visibility: visible; pointer-events: auto; }
+    .d-ghost { position: absolute; left: var(--sp-5); right: var(--sp-5); opacity: 0; pointer-events: none; background: var(--card-bg); border-radius: 16px; }
+    .d-in { width: 100%; height: 100%; overflow-y: auto; padding: calc(108px + var(--sat)) var(--sp-5) var(--sp-8); opacity: 0; }
+    .d-back { position: absolute; top: calc(56px + var(--sat)); left: var(--sp-5); z-index: 52; }
+    .st-row { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); font-size: 14px; cursor: pointer; }
+    .st-row + .st-row { border-top: 1px solid var(--sep); }
+    .st-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink-3); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .st-row.is-done .st-dot { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+    .st-row.is-done span { opacity: 0.46; }
+
+    /* Z2 Frosted Sheets */
+    .scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; z-index: 54; transition: opacity 180ms ease; }
+    .scrim.is-on { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 56;
+      border-radius: 28px 28px 0 0; background: var(--sheet-bg);
+      backdrop-filter: blur(32px) saturate(150%); -webkit-backdrop-filter: blur(32px) saturate(150%);
+      border-top: 1px solid var(--card-border);
+      padding: var(--sp-3) var(--sp-5) calc(var(--sp-6) + var(--sab));
+      transform: translate3d(0, 105%, 0); transition: transform 240ms cubic-bezier(0.22,1,0.36,1); pointer-events: none;
+    }
+    .sheet.is-on { transform: translate3d(0, 0, 0); pointer-events: auto; }
+    .handle { width: 36px; height: 4px; border-radius: 999px; background: var(--ink-3); opacity: 0.36; margin: 0 auto var(--sp-4); }
+    .sh-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-4); }
+    .sh-inp { width: 100%; height: 44px; border-radius: 12px; padding: 0 var(--sp-4); margin-bottom: var(--sp-3); }
+    .c-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+    .chip { height: 32px; padding: 0 var(--sp-3); border-radius: 999px; border: none; background: var(--inner-tint); color: var(--ink-2); font-size: 12px; font-weight: 500; cursor: pointer; }
+    .chip.is-on { background: var(--lg-thumb-bg); box-shadow: var(--lg-thumb-shadow); color: var(--accent); font-weight: 600; }
+    .opt-r { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); font-size: 14px; }
+    .opt-r + .opt-r { border-top: 1px solid var(--sep); }
+    .opt-r small { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+    .sw { width: 48px; height: 28px; border-radius: 999px; border: none; background: var(--lg-track-bg); box-shadow: var(--lg-track-shadow); position: relative; cursor: pointer; flex-shrink: 0; transition: background-color 180ms ease; }
+    .sw.is-on { background: var(--emerald); }
+    .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--lg-thumb-bg); box-shadow: 0 2px 6px rgba(0,0,0,0.22), inset 0 1px 0 #fff; transition: transform 200ms cubic-bezier(0.22,1.25,0.36,1); }
+    [data-theme="dark"] .sw::after, [data-theme="dark"] .rng::-webkit-slider-thumb { background: rgba(232, 238, 246, 0.86); }
+    .sw.is-on::after { transform: translateX(20px); background: #FFFFFF; }
+    .rng { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; border: none; cursor: pointer; }
+    .rng::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--lg-track-bg); }
+    .rng::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; margin-top: -10px; background: var(--lg-thumb-bg); box-shadow: var(--lg-thumb-shadow); }
+
+    .snack { position: absolute; left: var(--sp-5); right: var(--sp-5); bottom: 88px; z-index: 52; height: 44px; padding: 0 var(--sp-4); border-radius: 999px; background: var(--snack-bg); color: var(--snack-ink); display: flex; align-items: center; justify-content: space-between; font-size: 13px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: all 180ms ease; }
+    .snack.is-on { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .snack button { border: none; background: transparent; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .fdrop { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px rgba(15,132,95,0.5); pointer-events: none; z-index: 64; opacity: 0; transform: translate(-50%,-50%); }
+
+    /* === Dynamic 1.35s Liquid-Fusion & Prism-Iris Splash === */
+    .splash {
+      position: absolute; inset: 0; z-index: 80; overflow: hidden; border-radius: inherit;
+      background: var(--app-bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 400ms cubic-bezier(0.22,1,0.36,1);
+    }
+    .splash::before {
+      content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.02; pointer-events: none;
+    }
+    .splash.ex { opacity: 0; pointer-events: none; }
+    .splash.ex .sp-stage, .splash.ex .sp-word, .splash.ex .sp-sub { filter: blur(10px); transition: filter 380ms cubic-bezier(0.22,1,0.36,1); }
+    .splash.go { display: none; }
+    .sp-stage { position: relative; width: 168px; height: 112px; display: flex; align-items: center; justify-content: center; }
+    .sp-aura {
+      position: absolute; width: 184px; height: 184px; border-radius: 50%; opacity: 0; transform: scale(0.35);
+      background: radial-gradient(circle, rgba(46,154,250,0.30) 0%, rgba(24,178,136,0.16) 44%, rgba(255,255,255,0) 72%);
+      pointer-events: none;
+    }
+    .sp-drop {
+      position: absolute; width: 20px; height: 20px; border-radius: 50%; opacity: 0;
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.85), 0 6px 16px rgba(18,120,224,0.28);
+      pointer-events: none;
+    }
+    .sp-drop.d-l { background: radial-gradient(circle at 35% 32%, rgba(255,255,255,0.92), rgba(56,158,248,0.72) 55%, rgba(16,112,212,0.52)); }
+    .sp-drop.d-r { background: radial-gradient(circle at 35% 32%, rgba(255,255,255,0.92), rgba(44,196,150,0.72) 55%, rgba(14,142,102,0.50)); }
+    .sp-ring {
+      position: absolute; width: 72px; height: 72px; border-radius: 26px; opacity: 0; transform: scale(0.45);
+      border: 1.4px solid rgba(36,144,244,0.46); pointer-events: none;
+    }
+    .sp-ring.r2 { border-color: rgba(24,176,134,0.36); border-width: 1.1px; }
+    .sp-lens {
+      position: relative; width: 72px; height: 72px; border-radius: 22px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background-color: var(--lg-accent-bg); box-shadow: var(--lg-accent-shadow);
+      backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
+      opacity: 0; transform: scale(0.28);
+    }
+    .sp-lens::before { background: var(--lg-rim-accent); }
+    .sp-sheen {
+      position: absolute; top: -30%; bottom: -30%; left: -70%; width: 48%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.78) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-26deg); opacity: 0; pointer-events: none;
+    }
+    .sp-arc { stroke-dasharray: 62; stroke-dashoffset: 62; transform-origin: 14px 14px; transform: rotate(-110deg); }
+    .sp-core { transform-origin: 14px 14px; transform: scale(0); }
+    .sp-word { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 20px; font-weight: 600; color: var(--ink-1); }
+    .sp-ch { display: inline-block; opacity: 0; transform: translateY(12px) scale(0.90); filter: blur(6px); }
+    .sp-sub { margin-top: 6px; font-size: 10px; font-weight: 500; letter-spacing: 0.44em; padding-left: 0.44em; color: var(--ink-3); opacity: 0; transform: translateY(6px); }
+
+    .splash.play .sp-drop.d-l { animation: spDropL 290ms cubic-bezier(0.55,0.04,0.82,0.52) 20ms forwards; }
+    .splash.play .sp-drop.d-r { animation: spDropR 290ms cubic-bezier(0.55,0.04,0.82,0.52) 20ms forwards; }
+    .splash.play .sp-aura { animation: spAura 920ms cubic-bezier(0.16,1,0.3,1) 240ms forwards; }
+    .splash.play .sp-ring.r1 { animation: spRing 760ms cubic-bezier(0.12,0.88,0.28,1) 265ms forwards; }
+    .splash.play .sp-ring.r2 { animation: spRing 840ms cubic-bezier(0.12,0.88,0.28,1) 365ms forwards; }
+    .splash.play .sp-lens { animation: spLens 580ms cubic-bezier(0.16,1,0.3,1) 245ms forwards; }
+    .splash.play .sp-sheen { animation: spSheen 520ms cubic-bezier(0.25,0.8,0.25,1) 470ms forwards; }
+    .splash.play .sp-arc { animation: spArc 480ms cubic-bezier(0.22,1,0.36,1) 310ms forwards; }
+    .splash.play .sp-core { animation: spCore 380ms cubic-bezier(0.22,1.55,0.36,1) 430ms forwards; }
+    .splash.play .sp-ch.c1 { animation: spChar 420ms cubic-bezier(0.16,1,0.3,1) 440ms forwards; }
+    .splash.play .sp-ch.c2 { animation: spChar 420ms cubic-bezier(0.16,1,0.3,1) 515ms forwards; }
+    .splash.play .sp-sub { animation: spSub 460ms cubic-bezier(0.16,1,0.3,1) 560ms forwards; }
+    .splash.ex .sp-lens { animation: spExitLens 380ms cubic-bezier(0.22,1,0.36,1) forwards; }
+    @keyframes spExitLens { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.26); } }
+    .host.is-enter { animation: appWake 480ms cubic-bezier(0.16,1,0.3,1) both; }
+
+    @keyframes spDropL {
+      0% { opacity: 0; transform: translateX(-82px) scaleX(0.75) scaleY(0.75); }
+      28% { opacity: 1; transform: translateX(-56px) scaleX(1.38) scaleY(0.76); }
+      88% { opacity: 1; transform: translateX(-6px) scaleX(1.62) scaleY(0.66); }
+      100% { opacity: 0; transform: translateX(0) scaleX(0.6) scaleY(1.25); }
+    }
+    @keyframes spDropR {
+      0% { opacity: 0; transform: translateX(82px) scaleX(0.75) scaleY(0.75); }
+      28% { opacity: 1; transform: translateX(56px) scaleX(1.38) scaleY(0.76); }
+      88% { opacity: 1; transform: translateX(6px) scaleX(1.62) scaleY(0.66); }
+      100% { opacity: 0; transform: translateX(0) scaleX(0.6) scaleY(1.25); }
+    }
+    @keyframes spAura {
+      0% { opacity: 0; transform: scale(0.32); }
+      42% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 0.72; transform: scale(1.24); }
+    }
+    @keyframes spRing {
+      0% { opacity: 0.85; transform: scale(0.56); border-radius: 50%; }
+      50% { opacity: 0.36; }
+      100% { opacity: 0; transform: scale(2.65); border-radius: 42%; }
+    }
+    @keyframes spLens {
+      0% { opacity: 0; transform: scale(0.28, 0.52); border-radius: 50%; }
+      38% { opacity: 1; transform: scale(1.16, 0.87); border-radius: 26px; }
+      66% { opacity: 1; transform: scale(0.95, 1.05); border-radius: 21px; }
+      84% { opacity: 1; transform: scale(1.02, 0.99); border-radius: 22px; }
+      100% { opacity: 1; transform: scale(1, 1); border-radius: 22px; }
+    }
+    @keyframes spSheen {
+      0% { opacity: 0; left: -72%; }
+      20% { opacity: 0.9; }
+      100% { opacity: 0; left: 138%; }
+    }
+    @keyframes spArc {
+      0% { stroke-dashoffset: 62; transform: rotate(-110deg); }
+      100% { stroke-dashoffset: 0; transform: rotate(0deg); }
+    }
+    @keyframes spCore {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+    @keyframes spChar {
+      0% { opacity: 0; transform: translateY(12px) scale(0.90); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes spSub {
+      0% { opacity: 0; letter-spacing: 0.44em; padding-left: 0.44em; transform: translateY(6px); }
+      100% { opacity: 0.85; letter-spacing: 0.28em; padding-left: 0.28em; transform: translateY(0); }
+    }
+    @keyframes appWake {
+      0% { opacity: 0.65; transform: scale(0.974) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 0; }
+      .iphone { width: 100%; height: 100dvh; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: none !important; }
+      .iphone::before, .hw-b, .status { display: none; }
+      .screen { border-radius: 0; box-shadow: none; }
+      .top-bar { top: calc(12px + var(--sat)); }
+      .host { padding-top: calc(64px + var(--sat)); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="iphone" id="chassis">
+    <span class="hw-b hb1"></span><span class="hw-b hb2"></span><span class="hw-b hb3"></span><span class="hw-b hb4"></span>
+    <div class="screen" id="screen">
+      <div class="splash" id="splash" aria-hidden="true">
+        <div class="sp-stage">
+          <span class="sp-aura"></span>
+          <span class="sp-ring r1"></span>
+          <span class="sp-ring r2"></span>
+          <span class="sp-drop d-l"></span>
+          <span class="sp-drop d-r"></span>
+          <div class="sp-lens">
+            <span class="sp-sheen"></span>
+            <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+              <circle class="sp-arc" cx="14" cy="14" r="9.5" stroke="var(--lg-accent-ico)" stroke-width="2" stroke-linecap="round"/>
+              <circle class="sp-core" cx="14" cy="14" r="3.6" fill="var(--lg-accent-ico)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sp-word"><span class="sp-ch c1">澄</span><span class="sp-ch c2">日</span></div>
+        <div class="sp-sub">CLEARDAY</div>
+      </div>
+
+      <div class="status" aria-hidden="true">
+        <span id="clk">09:41</span>
+        <div class="island"><span class="cam"></span></div>
+        <div style="display:flex;align-items:center;gap:6px;padding-top:2px;">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.8" height="4" rx="0.8"/><rect x="4.2" y="5" width="2.8" height="6" rx="0.8"/><rect x="8.4" y="2.6" width="2.8" height="8.4" rx="0.8"/><rect x="12.6" y="0" width="2.8" height="11" rx="0.8"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.6" y="0.6" width="20" height="9.8" rx="2.8" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.1"/><rect x="2.2" y="2.2" width="16.8" height="6.6" rx="1.5" fill="currentColor"/><path d="M22.2 3.8v3.4" stroke="currentColor" stroke-opacity="0.46" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="edge-t" id="edgeT"></div>
+      <div class="edge-b"></div>
+
+      <header class="top-bar">
+        <button class="top-date-pill lg-glass press" id="topPill"><span class="live-dot"></span><span id="topPillT">12月10日 周四</span></button>
+        <div class="sticky-pill lg-glass" id="stickyP"><span id="stickyT">今天</span></div>
+        <button class="top-ico lg-glass press" id="btnInsp" aria-label="外观与玻璃材质">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="10" cy="17" r="2" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </header>
+
+      <main class="app-main" id="appMain">
+        <div class="host" id="host">
+          <!-- TAB 0: TODAY -->
+          <section class="pane is-on" data-p="0">
+            <div class="pg-hd">
+              <div class="pg-kick">上午好</div>
+              <h1 class="pg-title">今天</h1>
+            </div>
+
+            <!-- Signature Restrained Colored Optical Lens Hero Card (4/8pt inner rhythm, optical -2px big-num alignment) -->
+            <div class="hero-lens">
+              <div class="hero-top">
+                <div>
+                  <div class="hero-lbl">今日已专注</div>
+                  <div class="hero-num-line">
+                    <span class="hero-num" id="hrsR">2.5</span>
+                    <span class="hero-unit">小时</span>
+                  </div>
+                </div>
+                <button class="lg-btn-accent is-sm has-ico" id="btnHeroF">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="transform:translateX(1px);"><polygon points="6,4 20,12 6,20"/></svg>
+                  <span id="btnHeroFT">专注 25m</span>
+                </button>
+              </div>
+              <div class="hero-foot">
+                <div class="hf-cell"><span>已完成</span><strong id="stDone">1 / 7</strong></div>
+                <div class="hf-cell"><span>目标达成</span><strong id="stPct">63%</strong></div>
+                <div class="hf-cell"><span>连续专注</span><strong>14 天</strong></div>
+              </div>
+            </div>
+
+            <div class="sec-hd"><span>接下来</span><span>第一优先</span></div>
+            <div class="frost spot-card press" id="spotCard">
+              <div class="spot-left">
+                <div class="spot-tag" id="spTag">10:00 · 深度时段</div>
+                <div class="spot-title" id="spTitle">整理 Q4 产品复盘文档</div>
+                <div class="spot-sub" id="spSub">工作 · 剩余 2 个子步骤</div>
+              </div>
+              <button class="lg-btn-accent spot-play" id="btnSpPlay" aria-label="开始专注此项">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="transform:translateX(1px);"><polygon points="6,4 20,12 6,20"/></svg>
+              </button>
+            </div>
+
+            <div class="sec-hd"><span id="restLbl">今日其余 · 5</span><button class="lg-btn-clear press" id="btnOpenAdd" style="height:26px;padding:0 12px 1px;">新建</button></div>
+            <div class="frost group-card" id="taskList"></div>
+
+            <div class="sec-hd"><span>今日日程</span><span>3 场</span></div>
+            <div class="frost group-card">
+              <div class="sc-row"><span class="sc-t">09:30</span><span class="sc-bar"></span><div><div class="t-name" style="font-size:14px;">Q4 产品复盘同步</div><div class="t-meta">北侧会议室 · 90 分钟</div></div></div>
+              <div class="sc-row"><span class="sc-t">14:00</span><span class="sc-bar em"></span><div><div class="t-name" style="font-size:14px;">首页视觉终稿走查</div><div class="t-meta">线上会议 · 60 分钟</div></div></div>
+              <div class="sc-row"><span class="sc-t">17:00</span><span class="sc-bar sl"></span><div><div class="t-name" style="font-size:14px;">发布前检查清单</div><div class="t-meta">独立核对 · 30 分钟</div></div></div>
+            </div>
+          </section>
+
+          <!-- TAB 1: QUADRANT -->
+          <section class="pane" data-p="1">
+            <div class="pg-hd"><div class="pg-kick">优先级整理</div><h1 class="pg-title">象限</h1></div>
+            <div class="frost pad-card">
+              <div class="c-hd"><span class="c-hd-t">拖动彩色透镜筛选</span><span class="c-hd-v" id="qName">重要且紧急</span></div>
+              <div class="stage"><canvas id="quadCanvas"></canvas><span class="phys" id="physB">sₓ 1.000× · IOR 1.52</span></div>
+            </div>
+            <div class="frost pad-card">
+              <div class="c-hd"><span class="c-hd-t">单次专注时长</span><span class="c-hd-v" id="rLbl">25 分钟</span></div>
+              <div class="r-stage"><canvas id="rulerCanvas"></canvas></div>
+            </div>
+            <div class="sec-hd"><span id="qSec">重要且紧急 · 2 项</span><button class="lg-btn-clear press" id="btnQGo" style="height:26px;padding:0 12px 1px;">开始专注</button></div>
+            <div class="frost group-card" id="qList"></div>
+          </section>
+
+          <!-- TAB 2: NOTES -->
+          <section class="pane" data-p="2">
+            <div class="pg-hd"><div class="pg-kick">收件箱与草稿</div><h1 class="pg-title">速记</h1></div>
+            <div class="frost compose">
+              <input id="noteInp" type="text" placeholder="记下一句话，回车保存…" maxlength="80" />
+              <button class="lg-btn-accent is-sm" id="btnSaveN">保存</button>
+            </div>
+            <div class="frost voice-card">
+              <div class="c-hd" style="margin-bottom:0;"><span class="c-hd-t">语音转写 · 00:08</span><button class="lg-btn-clear press" id="btnRepV" style="height:28px;">重播</button></div>
+              <div class="v-q" id="vQ"></div>
+              <div style="height:36px;margin-bottom:var(--sp-3);"><canvas id="waveCanvas"></canvas></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:12px;color:var(--ink-3);">今天 09:18 · 端侧识别</span>
+                <button class="lg-btn-accent is-sm" id="btnV2T">转为待办</button>
+              </div>
+            </div>
+            <div class="sec-hd"><span>最近记录</span></div>
+            <div class="frost group-card" id="nBox"></div>
+          </section>
+
+          <!-- TAB 3: FOCUS (Sculpted Crystal Lens Dial + Full 3D Liquid Glass Segmented Controls!) -->
+          <section class="pane" data-p="3">
+            <div class="pg-hd"><div class="pg-kick">今日时间分布</div><h1 class="pg-title">专注</h1></div>
+            <div class="frost dial-card">
+              <div class="c-hd" style="width:100%;margin-bottom:0;"><span class="c-hd-t" id="dHd">24 小时表镜</span><span style="font-size:12px;color:var(--ink-2);">累计 5.2 小时</span></div>
+              <div style="width:100%;height:264px;"><canvas id="dialCanvas"></canvas></div>
+              <div class="lg-seg" id="sSeg">
+                <div class="lg-wake" id="sWake"></div><div class="lg-thumb" id="sThumb"></div>
+                <button class="lg-seg-btn is-on" data-s="0">早间 2.2h</button>
+                <button class="lg-seg-btn" data-s="1">午后 1.7h</button>
+                <button class="lg-seg-btn" data-s="2">傍晚 1.3h</button>
+              </div>
+              <div class="lg-seg is-2" id="mSeg">
+                <div class="lg-wake" id="mWake"></div><div class="lg-thumb" id="mThumb"></div>
+                <button class="lg-seg-btn is-on" data-m="dial">时间表盘</button>
+                <button class="lg-seg-btn" data-m="breath">呼吸放松</button>
+              </div>
+              <button class="lg-btn-accent has-ico" id="btnDialGo" style="width:100%;margin-top:var(--sp-1);">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="transform:translateX(1px);"><polygon points="6,4 20,12 6,20"/></svg>
+                <span id="btnDialT">开始 25 分钟专注</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <nav class="dock" aria-label="主导航">
+        <div class="tab-bar lg-glass" id="tBar" role="tablist">
+          <div class="tab-wake" id="tWake"></div><div class="tab-thumb" id="tThumb"></div>
+          <button class="tab-btn is-on" data-t="0" role="tab" aria-selected="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="2.8" x2="8" y2="6"/><line x1="16" y1="2.8" x2="16" y2="6"/></svg><span>今天</span></button>
+          <button class="tab-btn" data-t="1" role="tab" aria-selected="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4"/><line x1="12" y1="3.8" x2="12" y2="20.2"/><line x1="3.8" y1="12" x2="20.2" y2="12"/><circle cx="16.1" cy="7.9" r="1.4" fill="currentColor" stroke="none"/></svg><span>象限</span></button>
+          <button class="tab-btn" data-t="2" role="tab" aria-selected="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="4" y="4.5" width="16" height="15" rx="3"/><line x1="8" y1="9.8" x2="16" y2="9.8"/><line x1="8" y1="13.8" x2="13.2" y2="13.8"/></svg><span>速记</span></button>
+          <button class="tab-btn" data-t="3" role="tab" aria-selected="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7.5 12,12.2 15.2,14"/></svg><span>专注</span></button>
+        </div>
+        <button class="fab lg-glass press" id="btnFab" aria-label="新建待办"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      </nav>
+
+      <div class="snack" id="snack"><span id="snT"></span><button id="snU">撤销</button></div>
+
+      <div class="detail" id="det">
+        <div class="d-back"><button class="lg-btn-clear press" id="btnDB" style="height:36px;padding:0 16px 1px 12px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15,6 9,12 15,18"/></svg><span>返回</span></button></div>
+        <div class="d-ghost" id="dG"></div>
+        <div class="d-in" id="dI">
+          <h2 style="font-size:24px;font-weight:700;line-height:1.25;margin-bottom:4px;" id="dT"></h2>
+          <div style="font-size:12px;color:var(--ink-2);margin-bottom:24px;" id="dM"></div>
+          <div class="sec-hd" style="margin-top:0;"><span>子步骤</span></div>
+          <div class="frost group-card" id="dS"></div>
+          <div class="sec-hd"><span>备注</span></div>
+          <div class="frost group-card" style="padding:16px;font-size:14px;line-height:1.6;color:var(--ink-2);" id="dN"></div>
+          <button class="lg-btn-accent" id="btnDF" style="width:100%;margin-top:24px;">开始 25 分钟专注</button>
+        </div>
+      </div>
+
+      <div class="scrim" id="scrim"></div>
+      <div class="sheet" id="addS">
+        <div class="handle"></div>
+        <div class="sh-hd"><h3 style="font-size:16px;font-weight:600;">新建待办</h3><button class="lg-btn-clear press" data-x style="width:28px;height:28px;padding:0;">✕</button></div>
+        <input class="sh-inp" id="newI" type="text" placeholder="准备完成什么事？" maxlength="60" />
+        <div class="c-row" id="cRow">
+          <button class="chip is-on" data-tag="工作" data-q="q1">重要且紧急</button>
+          <button class="chip" data-tag="规划" data-q="q2">重要不紧急</button>
+          <button class="chip" data-tag="协作" data-q="q3">快速解决</button>
+          <button class="chip" data-tag="生活" data-q="q4">暂缓</button>
+        </div>
+        <button class="lg-btn-accent" id="btnAddOk" style="width:100%;">添加到今天</button>
+      </div>
+
+      <div class="sheet" id="inspS">
+        <div class="handle"></div>
+        <div class="sh-hd"><h3 style="font-size:16px;font-weight:600;">外观与液态玻璃</h3><button class="lg-btn-clear press" data-x style="width:28px;height:28px;padding:0;">✕</button></div>
+        <div class="frost group-card" style="margin-bottom:12px;">
+          <div style="padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>液态玻璃通透度</span><span id="tLbl" style="color:var(--accent);font-weight:600;font-size:12px;">清透 Crystal</span></div>
+            <input class="rng" id="tRng" type="range" min="0" max="100" value="30" />
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);"><span>超透 Clear</span><span>标准 Regular</span><span>磨砂 Tinted</span></div>
+          </div>
+          <div class="opt-r"><div>降低透明度<small>玻璃控件切换高对比实底</small></div><button class="sw" id="swR"></button></div>
+          <div class="opt-r"><div>深色外观<small>切换中性炭黑微光画布</small></div><button class="sw" id="swD"></button></div>
+        </div>
+        <div class="frost group-card">
+          <div class="opt-r"><div>显示透镜物理读数<small>在象限右下角显示实时拉伸比</small></div><button class="sw" id="swP"></button></div>
+          <div class="opt-r press" id="rowSp"><span>重播启动画面</span><span style="color:var(--ink-3);">›</span></div>
+        </div>
+      </div>
+
+      <div class="fdrop" id="fdrop"></div>
+      <div class="home"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root=document.documentElement, ch=document.getElementById("chassis"), scr=document.getElementById("screen"), main=document.getElementById("appMain"), host=document.getElementById("host");
+      const hhmm=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;};
+      const mmss=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+      const uClk=()=>{document.getElementById("clk").textContent=hhmm();}; uClk(); setInterval(uClk,30000);
+      const fit=()=>{ if(innerWidth<=520){ch.style.transform="";return;} const s=Math.min(1,(innerHeight-32)/878,(innerWidth-28)/419); ch.style.transform=s<0.995?`scale(${s.toFixed(4)})`:""; }; fit(); addEventListener("resize",fit);
+
+      class Spring{
+        constructor(x,k,d,up){this.x=this.tx=x;this.v=0;this.k=k;this.d=d;this.up=up;this.r=0;this.l=0;}
+        set(x){cancelAnimationFrame(this.r);this.r=0;this.x=this.tx=x;this.v=0;this.up(x,0);}
+        to(tx){this.tx=tx;if(!this.r){this.l=performance.now();this.r=requestAnimationFrame(this.tk);}}
+        tk=n=>{const dt=Math.min(0.032,Math.max(0.004,(n-this.l)/1000));this.l=n;this.v+=(this.k*(this.tx-this.x)-this.d*this.v)*dt;this.x+=this.v*dt;this.up(this.x,this.v);
+          if(Math.abs(this.tx-this.x)<0.2&&Math.abs(this.v)<1){this.x=this.tx;this.v=0;this.up(this.x,0);this.r=0;}else this.r=requestAnimationFrame(this.tk);};
+      }
+      function bindLiquidSeg(track, thumb, wake, n){
+        return {
+          sp: new Spring(0, 360, 23, (x, v) => {
+            const w = (track.clientWidth - 8) / n;
+            const st = 1 + Math.min(0.28, Math.abs(v) * 0.00055);
+            thumb.style.width = `${w}px`;
+            thumb.style.transform = `translate3d(${x}px,0,0) scale(${st.toFixed(3)},${(1/Math.sqrt(st)).toFixed(3)})`;
+            const tail = Math.min(w * 0.65, Math.abs(v) * 0.042);
+            if (wake) {
+              wake.style.width = `${w + tail}px`;
+              wake.style.transform = `translate3d(${v >= 0 ? x - tail : x}px,0,0)`;
+              wake.style.opacity = String(Math.min(0.85, Math.abs(v) * 0.0014));
+            }
+          }),
+          go(i, imm=false){ const w=(track.clientWidth-8)/n; imm ? this.sp.set(i*w) : this.sp.to(i*w); }
+        };
+      }
+      class Roller{
+        constructor(el,v){this.el=el;this.sl=[];this.set(v,true);}
+        set(str,im=false){
+          const cs=String(str).split("");
+          if(this.sl.length!==cs.length){this.el.textContent="";this.sl=cs.map(c=>{const s=document.createElement("span");s.className="optic-slot";
+            if(/\d/.test(c)){const r=document.createElement("span");r.className="optic-reel";for(let i=0;i<=9;i++){const x=document.createElement("span");x.textContent=i;r.appendChild(x);}s.appendChild(r);this.el.appendChild(s);return{d:true,r,v:-1};}
+            const x=document.createElement("span");x.textContent=c;s.appendChild(x);this.el.appendChild(s);return{d:false};});}
+          cs.forEach((c,i)=>{const s=this.sl[i];if(!s.d)return;const n=Number(c);if(s.v!==n){if(!im){s.r.classList.add("is-blur");setTimeout(()=>s.r.classList.remove("is-blur"),160);}s.r.style.transform=`translate3d(0,-${n}em,0)`;s.v=n;}});
+        }
+      }
+      const hrsR=new Roller(document.getElementById("hrsR"),"2.5");
+      const spl=document.getElementById("splash"), hostEl=document.getElementById("host"); let spt=[];
+      const playSpl=()=>{
+        spt.forEach(clearTimeout); spt=[];
+        spl.classList.remove("go","ex","play"); hostEl.classList.remove("is-enter");
+        void spl.offsetWidth;
+        spl.classList.add("play");
+        spt.push(
+          setTimeout(()=>{spl.classList.add("ex"); hostEl.classList.add("is-enter");}, 980),
+          setTimeout(()=>{spl.classList.add("go"); spl.classList.remove("play"); hostEl.classList.remove("is-enter");}, 1420)
+        );
+      };
+      playSpl();
+
+      let fMin=25, aQ="q1";
+      const QM={q1:"重要且紧急",q2:"重要不紧急",q3:"紧急不重要",q4:"暂缓处理"};
+      let tasks=[
+        {id:"t1",t:"整理 Q4 产品复盘文档",cat:"工作",tm:"10:00",q:"q1",done:false,at:"",px:0.60,py:0.20,note:"把核心留存曲线与 3 条下季度建议放进前两页，方便同步会快速对齐。",st:[{t:"核对 10–12 月留存数据",d:true},{t:"补齐用户访谈原话摘录",d:false},{t:"导出 PDF 发项目群",d:false}]},
+        {id:"t2",t:"确认首页改版终稿字号",cat:"设计",tm:"11:30",q:"q1",done:false,at:"",px:0.57,py:0.42,note:"复核深浅色对比度与 4/8pt 间距阶梯。",st:[{t:"确认数字负左边距对齐",d:true},{t:"同步标注文档",d:false}]},
+        {id:"t3",t:"梳理下版本体验优化清单",cat:"规划",tm:"本周",q:"q2",done:false,at:"",px:0.27,py:0.30,note:"归类反馈并标注预估工时。",st:[]},
+        {id:"t4",t:"回复测试登录页边界问题",cat:"协作",tm:"14:00",q:"q3",done:false,at:"",px:0.76,py:0.69,note:"确认验证码倒计时切后台返回同步。",st:[]},
+        {id:"t5",t:"预订下周去杭州的高铁票",cat:"日程",tm:"16:30",q:"q3",done:false,at:"",px:0.63,py:0.80,note:"优先上午 9 点靠窗车次。",st:[]},
+        {id:"t6",t:"去楼下拿干洗的灰色大衣",cat:"生活",tm:"晚上",q:"q4",done:false,at:"",px:0.28,py:0.74,note:"20:30 关门。",st:[]},
+        {id:"t7",t:"核对 12 月订阅账单",cat:"生活",tm:"",q:"q4",done:true,at:"09:41",px:0.21,py:0.84,note:"已关闭两项闲置云存储。",st:[]},
+      ];
+      let notes=[
+        {t:"周四例会要点",b:"卡片克制守 4/8pt 网格，所有按钮与滑块统一用晶莹立体的液态玻璃，层次立刻就出来了。",d:"昨天 18:12"},
+        {t:"杭州出差清单",b:"充电器、降噪耳机、轻薄围巾、备用 Type-C 短线。",d:"12月8日"},
+      ];
+
+      const burst=el=>{for(let i=0;i<8;i++){const s=document.createElement("span");s.className="spark";const a=Math.PI*2*i/8,r=i%2?11:15;s.style.setProperty("--dx",`${(Math.cos(a)*r).toFixed(1)}px`);s.style.setProperty("--dy",`${(Math.sin(a)*r).toFixed(1)}px`);el.appendChild(s);setTimeout(()=>s.remove(),420);}};
+      const sn=document.getElementById("snack"), snT=document.getElementById("snT"), snU=document.getElementById("snU"); let snTm=0, uFn=null;
+      const toast=(m,fn=null)=>{snT.textContent=m;uFn=fn;snU.style.display=fn?"inline":"none";sn.classList.add("is-on");clearTimeout(snTm);snTm=setTimeout(()=>sn.classList.remove("is-on"),3000);};
+      snU.addEventListener("click",()=>{sn.classList.remove("is-on");if(uFn){uFn();uFn=null;}});
+
+      const spot=()=>tasks.find(x=>!x.done)||tasks[0];
+      function sync(){
+        const d=tasks.filter(x=>x.done).length, h=Math.min(6,2.2+d*0.3), pct=Math.min(100,Math.round(h/4*100));
+        hrsR.set(h.toFixed(1)); document.getElementById("stDone").textContent=`${d} / ${tasks.length}`; document.getElementById("stPct").textContent=`${pct}%`;
+        const sp=spot(); if(sp){const ls=sp.st.filter(x=>!x.d).length; document.getElementById("spTag").textContent=`${sp.tm||"今日"} · 深度时段`; document.getElementById("spTitle").textContent=sp.t; document.getElementById("spSub").textContent=ls?`${sp.cat} · 剩余 ${ls} 个子步骤`:`${sp.cat} · 点击查看备注`;}
+        document.getElementById("rLbl").textContent=`${fMin} 分钟`;
+        if(!fRun){ document.getElementById("btnHeroFT").textContent=`专注 ${fMin}m`; document.getElementById("btnDialT").textContent=`开始 ${fMin} 分钟专注`; }
+        document.getElementById("btnDF").textContent=`开始 ${fMin} 分钟专注`;
+      }
+      function mkRow(t,sw=true){
+        const w=document.createElement("div"); w.className="sw-row";
+        if(sw){const a=document.createElement("div");a.className="sw-acts";const b=document.createElement("button");b.className="sw-del";b.textContent="归档";
+          b.addEventListener("click",e=>{e.stopPropagation();w.style.height=`${w.offsetHeight}px`;requestAnimationFrame(()=>{w.style.height="0";w.style.opacity="0";});
+            setTimeout(()=>{const i=tasks.findIndex(x=>x.id===t.id);tasks=tasks.filter(x=>x.id!==t.id);render();sync();toast(`已归档「${t.t.slice(0,9)}」`,()=>{tasks.splice(Math.max(0,i),0,t);render();sync();});},210);});
+          a.appendChild(b);w.appendChild(a);}
+        const r=document.createElement("div"); r.className=`t-row${t.done?" is-done":""}`;
+        const c=document.createElement("button"); c.className="chk"; c.setAttribute("aria-label","切换完成");
+        c.innerHTML='<span class="chk-r"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span>';
+        c.addEventListener("click",e=>{e.stopPropagation();t.done=!t.done;t.at=t.done?hhmm():"";if(t.done)burst(c);r.classList.toggle("is-done",t.done);setTimeout(()=>{render();sync();},200);});
+        const bd=document.createElement("div"); bd.className="t-body";
+        const nm=document.createElement("div"); nm.className="t-name"; nm.textContent=t.t;
+        const mt=document.createElement("div"); mt.className="t-meta";
+        const ct=document.createElement("span"); ct.textContent=t.cat; mt.appendChild(ct);
+        if(t.done){const tg=document.createElement("span");tg.className="done-tag";tg.textContent=`完成于 ${t.at||"09:41"}`;mt.appendChild(tg);}
+        bd.appendChild(nm); bd.appendChild(mt); r.appendChild(c); r.appendChild(bd);
+        if(!t.done&&t.tm){const tm=document.createElement("span");tm.className="t-time";tm.textContent=t.tm;r.appendChild(tm);}
+        let sx=0,cx=0,mv=false; const sp=new Spring(0,420,34,x=>{cx=x;r.style.transform=`translate3d(${x}px,0,0)`;w.classList.toggle("is-rev",x<-2);});
+        if(sw){r.addEventListener("pointerdown",e=>{if(!e.target.closest(".chk")){sx=e.clientX;mv=false;}});r.addEventListener("pointermove",e=>{if(!sx)return;const dx=e.clientX-sx;if(dx<-10){mv=true;sp.set(Math.max(-90,dx));}});const en=()=>{if(mv)sp.to(cx<-40?-80:0);sx=0;};r.addEventListener("pointerup",en);r.addEventListener("pointercancel",en);}
+        r.addEventListener("click",e=>{if(mv||cx<-6||e.target.closest(".chk")){if(cx<-6)sp.to(0);return;}openD(r,t);});
+        w.appendChild(r); return w;
+      }
+      function render(){
+        const sp=spot(), rest=tasks.filter(x=>!sp||x.id!==sp.id).sort((a,b)=>Number(a.done)-Number(b.done));
+        document.getElementById("restLbl").textContent=`今日其余 · ${rest.filter(x=>!x.done).length}`;
+        const b=document.getElementById("taskList"); b.textContent=""; rest.forEach(t=>b.appendChild(mkRow(t,true)));
+        const ql=tasks.filter(x=>x.q===aQ&&!x.done);
+        document.getElementById("qName").textContent=QM[aQ]; document.getElementById("qSec").textContent=`${QM[aQ]} · ${ql.length} 项`;
+        const qb=document.getElementById("qList"); qb.textContent="";
+        if(!ql.length){const e=document.createElement("div");e.style.cssText="padding:20px;text-align:center;font-size:13px;color:var(--ink-3);";e.textContent="当前象限已清空";qb.appendChild(e);}
+        else ql.forEach(t=>qb.appendChild(mkRow(t,false)));
+      }
+      document.getElementById("spotCard").addEventListener("click",e=>{if(!e.target.closest("#btnSpPlay"))openD(e.currentTarget,spot());});
+
+      const det=document.getElementById("det"), dG=document.getElementById("dG"), dI=document.getElementById("dI"); let curD=null, oClip="";
+      function openD(el,t){
+        curD=t; document.getElementById("dT").textContent=t.t; document.getElementById("dM").textContent=`${QM[t.q]} · ${t.cat}${t.tm?` · ${t.tm}`:""}`; document.getElementById("dN").textContent=t.note||"暂无备注。";
+        renderS(); const sr=scr.getBoundingClientRect(), sc=Math.max(0.2,sr.width/393), r=el.getBoundingClientRect();
+        const tp=Math.max(0,(r.top-sr.top)/sc), lf=Math.max(0,(r.left-sr.left)/sc), rt=Math.max(0,393-(r.right-sr.left)/sc), bt=Math.max(0,852-(r.bottom-sr.top)/sc);
+        oClip=`inset(${tp.toFixed(1)}px ${rt.toFixed(1)}px ${bt.toFixed(1)}px ${lf.toFixed(1)}px round 18px)`;
+        dG.textContent=""; dG.appendChild(el.cloneNode(true)); dG.style.top=`${tp}px`; dG.style.transition="none"; dG.style.opacity="1";
+        dI.style.transition="none"; dI.style.opacity="0"; dI.style.transform="translateY(8px)";
+        det.style.transition="none"; det.style.clipPath=oClip; det.classList.add("is-on");
+        void det.offsetWidth;
+        det.style.transition="clip-path 205ms cubic-bezier(0.22,1,0.36,1)"; det.style.clipPath="inset(0 round 0)";
+        dG.style.transition="opacity 52ms ease-out"; dG.style.opacity="0";
+        dI.style.transition="opacity 108ms ease-out 92ms, transform 128ms cubic-bezier(0.22,1,0.36,1) 84ms"; dI.style.opacity="1"; dI.style.transform="translateY(0)";
+      }
+      function closeD(){ if(!curD)return; dI.style.transition="opacity 50ms ease-out"; dI.style.opacity="0"; dG.style.transition="opacity 85ms ease-in 92ms"; dG.style.opacity="1"; det.style.transition="clip-path 195ms cubic-bezier(0.32,0.72,0,1)"; det.style.clipPath=oClip; setTimeout(()=>{det.classList.remove("is-on");curD=null;},200); }
+      function renderS(){ const b=document.getElementById("dS"); b.textContent=""; if(!curD.st.length){const d=document.createElement("div");d.style.cssText="padding:16px;font-size:13px;color:var(--ink-3);";d.textContent="一步即可完成";b.appendChild(d);return;}
+        curD.st.forEach(s=>{const r=document.createElement("div");r.className=`st-row${s.d?" is-done":""}`;const d=document.createElement("span");d.className="st-dot";if(s.d)d.innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>';const x=document.createElement("span");x.textContent=s.t;r.appendChild(d);r.appendChild(x);r.addEventListener("click",()=>{s.d=!s.d;renderS();sync();});b.appendChild(r);}); }
+      document.getElementById("btnDB").addEventListener("click",closeD);
+      document.getElementById("btnDF").addEventListener("click",e=>{const b=e.currentTarget;closeD();setTimeout(()=>togF(b,true),100);});
+
+      const tabSeg=bindLiquidSeg(document.getElementById("tBar"),document.getElementById("tThumb"),document.getElementById("tWake"),4);
+      const sSeg=bindLiquidSeg(document.getElementById("sSeg"),document.getElementById("sThumb"),document.getElementById("sWake"),3);
+      const mSeg=bindLiquidSeg(document.getElementById("mSeg"),document.getElementById("mThumb"),document.getElementById("mWake"),2);
+      const tBtns=Array.from(document.querySelectorAll(".tab-btn")), panes=Array.from(document.querySelectorAll(".pane")), edgeT=document.getElementById("edgeT"), stP=document.getElementById("stickyP"), stT=document.getElementById("stickyT");
+      const TN=["今天","象限","速记","专注"]; let tab=0, aS=0, dM="dial", bt=0;
+      function swTab(i){
+        if(i===tab)return; tab=i; tBtns.forEach((b,k)=>b.classList.toggle("is-on",k===i)); panes.forEach((p,k)=>p.classList.toggle("is-on",k===i));
+        stT.textContent=TN[i]; host.scrollTop=0; edgeT.classList.remove("is-on"); stP.classList.remove("is-on"); tabSeg.go(i);
+        if(i===2)repV(); if(i===3){sSeg.go(aS,true);mSeg.go(dM==="dial"?0:1,true);}
+      }
+      tBtns.forEach(b=>b.addEventListener("click",()=>swTab(Number(b.dataset.t))));
+      requestAnimationFrame(()=>tabSeg.go(0,true));
+      host.addEventListener("scroll",()=>{const y=host.scrollTop;edgeT.classList.toggle("is-on",y>8);stP.classList.toggle("is-on",y>36);},{passive:true});
+
+      const tp=document.getElementById("topPill"), tpT=document.getElementById("topPillT"), fd=document.getElementById("fdrop"), bHF=document.getElementById("btnHeroF"), bDG=document.getElementById("btnDialGo");
+      let fRun=false, fSec=1500, fInt=0;
+      function togF(el,force=false){
+        if(fRun&&!force){fRun=false;clearInterval(fInt);tp.classList.remove("is-run");tpT.textContent="12月10日 周四";bHF.classList.remove("is-run");bDG.classList.remove("is-run");sync();toast("已结束当前专注");return;}
+        fSec=fMin*60; fRun=true; bHF.classList.add("is-run"); bDG.classList.add("is-run");
+        const tk=()=>{const t=mmss(fSec);tpT.textContent=`专注中 · ${t}`;document.getElementById("btnHeroFT").textContent=t;document.getElementById("btnDialT").textContent=`专注中 · ${t}`;};
+        tk(); clearInterval(fInt); fInt=setInterval(()=>{fSec=Math.max(0,fSec-1);tk();if(!fSec)togF(null);},1000);
+        if(el){const sr=scr.getBoundingClientRect(),sc=Math.max(0.2,sr.width/393),r=el.getBoundingClientRect(),x0=(r.left+r.width/2-sr.left)/sc,y0=(r.top+r.height/2-sr.top)/sc,x1=82,y1=74,cx=(x0+x1)/2-44,cy=Math.min(y0,y1)-60,t0=performance.now();
+          fd.style.opacity="1";(function st(n){const p=Math.min(1,(n-t0)/340),e=1-Math.pow(1-p,3),m=1-e;fd.style.left=`${m*m*x0+2*m*e*cx+e*e*x1}px`;fd.style.top=`${m*m*y0+2*m*e*cy+e*e*y1}px`;
+            if(p<1)requestAnimationFrame(st);else{fd.style.opacity="0";tp.classList.add("is-run","is-pulse");setTimeout(()=>tp.classList.remove("is-pulse"),220);}})(t0);}
+        else tp.classList.add("is-run");
+      }
+      bHF.addEventListener("click",e=>togF(e.currentTarget));
+      document.getElementById("btnSpPlay").addEventListener("click",e=>{e.stopPropagation();togF(e.currentTarget,true);});
+      document.getElementById("btnQGo").addEventListener("click",e=>togF(e.currentTarget,true));
+      bDG.addEventListener("click",e=>togF(e.currentTarget));
+      tp.addEventListener("click",()=>{if(fRun)togF(null);});
+
+      const scrim=document.getElementById("scrim"), addS=document.getElementById("addS"), inspS=document.getElementById("inspS");
+      const openS=e=>{closeS();e.classList.add("is-on");scrim.classList.add("is-on");main.style.transition="transform 240ms cubic-bezier(0.22,1,0.36,1), border-radius 240ms ease";main.style.transform="translate3d(0,8px,0) scale(0.955)";main.style.borderRadius="20px";};
+      const closeS=()=>{[addS,inspS].forEach(e=>e.classList.remove("is-on"));scrim.classList.remove("is-on");main.style.transform="";main.style.borderRadius="";};
+      scrim.addEventListener("click",closeS); document.querySelectorAll("[data-x]").forEach(b=>b.addEventListener("click",closeS));
+      document.getElementById("btnFab").addEventListener("click",()=>openS(addS));
+      document.getElementById("btnOpenAdd").addEventListener("click",()=>openS(addS));
+      document.getElementById("btnInsp").addEventListener("click",()=>openS(inspS));
+
+      let pTag="工作", pQ="q1";
+      document.querySelectorAll("#cRow .chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll("#cRow .chip").forEach(x=>x.classList.remove("is-on"));c.classList.add("is-on");pTag=c.dataset.tag;pQ=c.dataset.q;}));
+      const addT=raw=>{const t=String(raw||"").trim();if(!t)return;tasks.unshift({id:"t"+Date.now(),t,cat:pTag,tm:hhmm(),q:pQ,done:false,at:"",px:0.65,py:0.34,note:"",st:[]});render();sync();};
+      document.getElementById("btnAddOk").addEventListener("click",()=>{const i=document.getElementById("newI");addT(i.value||"复查明日会议议程");i.value="";closeS();});
+      document.getElementById("newI").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("btnAddOk").click();});
+      const tR=document.getElementById("tRng"), tL=document.getElementById("tLbl");
+      tR.addEventListener("input",()=>{const v=Number(tR.value);root.style.setProperty("--lg-tint",(v/100).toFixed(2));tL.textContent=v<24?"超透 Clear":v<66?"清透 Crystal":"磨砂 Tinted";});
+      [["swR","data-reduce-transparency",v=>String(v)],["swD","data-theme",v=>v?"dark":"light"],["swP","data-show-physics",v=>String(v)]].forEach(([id,at,fn])=>{
+        const el=document.getElementById(id);el.addEventListener("click",()=>root.setAttribute(at,fn(el.classList.toggle("is-on"))));
+      });
+      document.getElementById("rowSp").addEventListener("click",()=>{closeS();playSpl();});
+
+      /* Tab 1: Restrained Tinted Optical Dewdrop Lens */
+      const qC=document.getElementById("quadCanvas"), qX=qC.getContext("2d"), pB=document.getElementById("physB");
+      const dr={x:0.77,y:0.31,tx:0.77,ty:0.31,vx:0,vy:0,w:0,wv:0,drag:false,lift:0};
+      const setQP=e=>{const r=qC.getBoundingClientRect();dr.tx=Math.max(0.12,Math.min(0.88,(e.clientX-r.left)/Math.max(1,r.width)));dr.ty=Math.max(0.14,Math.min(0.86,(e.clientY-r.top)/Math.max(1,r.height)));const n=dr.ty<0.5?(dr.tx>=0.5?"q1":"q2"):(dr.tx>=0.5?"q3":"q4");if(n!==aQ){aQ=n;render();}};
+      qC.addEventListener("pointerdown",e=>{dr.drag=true;qC.setPointerCapture(e.pointerId);setQP(e);});
+      qC.addEventListener("pointermove",e=>{if(dr.drag)setQP(e);});
+      const endQ=()=>{if(dr.drag){dr.drag=false;dr.wv+=9;}}; qC.addEventListener("pointerup",endQ); qC.addEventListener("pointercancel",endQ);
+      function drawQ(dt){
+        if(tab!==1)return; const dpr=Math.min(devicePixelRatio||1,2),w=qC.clientWidth||320,h=qC.clientHeight||224;
+        if(qC.width!==Math.round(w*dpr)||qC.height!==Math.round(h*dpr)){qC.width=Math.round(w*dpr);qC.height=Math.round(h*dpr);}
+        qX.setTransform(dpr,0,0,dpr,0,0); qX.clearRect(0,0,w,h);
+        dr.vx+=(290*(dr.tx-dr.x)-18*dr.vx)*dt; dr.vy+=(290*(dr.ty-dr.y)-18*dr.vy)*dt; dr.x+=dr.vx*dt; dr.y+=dr.vy*dt;
+        dr.wv+=(-310*dr.w-11.5*dr.wv)*dt; dr.w+=dr.wv*dt; dr.lift+=((dr.drag?1:0)-dr.lift)*Math.min(1,dt*14);
+        const dk=root.getAttribute("data-theme")==="dark", acc=dk?"#56AEFF":"#0E6CD0", cx=dr.x*w, cy=dr.y*h;
+        const spd=Math.hypot(dr.vx*w,dr.vy*h), ang=spd>5?Math.atan2(dr.vy*h,dr.vx*w):0, R=35+dr.lift*5;
+        const st=Math.max(0.85,Math.min(1.26,1+spd*0.00042+dr.w*0.12)), sq=1/st;
+        pB.textContent=`sₓ ${st.toFixed(3)}× · IOR 1.52`;
+        /* Restrained tinted caustic halo projected onto grid beneath dewdrop */
+        const cg=qX.createRadialGradient(cx+6,cy+10,4,cx+6,cy+10,R*1.65);
+        cg.addColorStop(0,dk?"rgba(56,174,255,0.20)":"rgba(38,144,232,0.18)");
+        cg.addColorStop(0.55,dk?"rgba(46,196,154,0.10)":"rgba(42,182,144,0.09)");
+        cg.addColorStop(1,"rgba(0,0,0,0)");
+        qX.fillStyle=cg; qX.beginPath(); qX.arc(cx+6,cy+10,R*1.65,0,Math.PI*2); qX.fill();
+        qX.strokeStyle=dk?"rgba(210,230,252,0.10)":"rgba(16,42,68,0.08)"; qX.lineWidth=1;
+        qX.beginPath(); qX.moveTo(w/2,12); qX.lineTo(w/2,h-12); qX.moveTo(12,h/2); qX.lineTo(w-12,h/2); qX.stroke();
+        qX.font='500 11px "Noto Sans SC", "Source Han Sans SC", sans-serif';
+        [{id:"q2",t:"重要 · 不紧急",x:12,y:20,a:"left"},{id:"q1",t:"重要 · 紧急",x:w-12,y:20,a:"right"},{id:"q4",t:"暂缓",x:12,y:h-10,a:"left"},{id:"q3",t:"紧急 · 不重要",x:w-12,y:h-10,a:"right"}].forEach(l=>{qX.textAlign=l.a;qX.fillStyle=l.id===aQ?acc:(dk?"rgba(186,204,224,0.42)":"rgba(44,62,80,0.44)");qX.fillText(l.t,l.x,l.y);});
+        const cols=15,rows=10,px=20,py=32,sx=(w-px*2)/(cols-1),sy=(h-py*2)/(rows-1),cA=Math.cos(-ang),sA=Math.sin(-ang);
+        for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+          const gx=px+c*sx,gy=py+r*sy,dx=gx-cx,dy=gy-cy,lx=(dx*cA-dy*sA)/(R*st),ly=(dx*sA+dy*cA)/(R*sq),nd=Math.hypot(lx,ly);
+          if(nd<1){const b=1+0.58*(1-nd*nd),rx=lx*b*R*st,ry=ly*b*R*sq;qX.beginPath();qX.arc(cx+rx*Math.cos(ang)-ry*Math.sin(ang),cy+rx*Math.sin(ang)+ry*Math.cos(ang),2.1+2.4*Math.cos(nd*Math.PI*0.48),0,Math.PI*2);qX.fillStyle=dk?"#86CCFF":"#0B5DB8";qX.fill();}
+          else{const p=Math.exp(-(dx*dx+dy*dy)/(2*76*76));qX.beginPath();qX.arc(gx,gy,1.25+p*0.95,0,Math.PI*2);qX.fillStyle=dk?`rgba(168,208,244,${0.17+p*0.36})`:`rgba(24,78,132,${0.17+p*0.34})`;qX.fill();}
+        }
+        tasks.filter(t=>!t.done).forEach(t=>{qX.beginPath();qX.arc(t.px*w,t.py*h,t.q===aQ?4.2:3.2,0,Math.PI*2);qX.fillStyle=t.q===aQ?acc:(dk?"rgba(190,210,232,0.44)":"rgba(38,62,88,0.38)");qX.fill();});
+        qX.save(); qX.translate(cx,cy); qX.rotate(ang); qX.scale(st,sq);
+        qX.save(); qX.shadowColor=dk?"rgba(0,0,0,0.66)":"rgba(18,104,188,0.28)"; qX.shadowBlur=18+dr.lift*8; qX.shadowOffsetY=7+dr.lift*4;
+        const g=qX.createRadialGradient(-R*0.3,-R*0.32,2,0,0,R);
+        if(dk){g.addColorStop(0,"rgba(255,255,255,0.06)");g.addColorStop(0.72,"rgba(96,192,255,0.14)");g.addColorStop(0.92,"rgba(186,232,255,0.42)");g.addColorStop(1,"rgba(244,250,255,0.68)");}
+        else{g.addColorStop(0,"rgba(255,255,255,0.08)");g.addColorStop(0.68,"rgba(176,224,255,0.20)");g.addColorStop(0.88,"rgba(255,255,255,0.74)");g.addColorStop(1,"rgba(255,255,255,0.98)");}
+        qX.beginPath(); qX.arc(0,0,R,0,Math.PI*2); qX.fillStyle=g; qX.fill(); qX.restore();
+        /* Subtle dual-tint optical dispersion arc (sea-glass jade + sapphire) */
+        qX.beginPath(); qX.arc(0,0,R-2.6,0.18,1.10); qX.strokeStyle=dk?"rgba(96,192,255,0.62)":"rgba(20,118,214,0.44)"; qX.lineWidth=2.2; qX.lineCap="round"; qX.stroke();
+        qX.beginPath(); qX.arc(0,0,R-2.6,1.18,1.76); qX.strokeStyle=dk?"rgba(72,222,174,0.48)":"rgba(26,168,128,0.34)"; qX.lineWidth=2.0; qX.lineCap="round"; qX.stroke();
+        qX.beginPath(); qX.arc(0,0,R,0,Math.PI*2); qX.lineWidth=1.05; qX.strokeStyle=dk?"rgba(220,240,255,0.58)":"rgba(18,74,132,0.30)"; qX.stroke();
+        qX.beginPath(); qX.ellipse(-R*0.33,-R*0.35,R*0.27,R*0.10,-0.64,0,Math.PI*2); qX.fillStyle="rgba(255,255,255,0.95)"; qX.fill();
+        qX.restore();
+      }
+
+      const rC=document.getElementById("rulerCanvas"), rX=rC.getContext("2d"), ST=[15,25,35,45,60,90], rl={u:0.2,tu:0.2,v:0,drag:false};
+      const updR=e=>{const r=rC.getBoundingClientRect();rl.tu=Math.max(0,Math.min(1,(e.clientX-r.left-24)/Math.max(1,r.width-48)));const m=ST[Math.round(rl.tu*(ST.length-1))];if(m!==fMin){fMin=m;sync();}};
+      rC.addEventListener("pointerdown",e=>{rl.drag=true;rC.setPointerCapture(e.pointerId);updR(e);}); rC.addEventListener("pointermove",e=>{if(rl.drag)updR(e);});
+      const endR=()=>{if(!rl.drag)return;rl.drag=false;rl.tu=ST.indexOf(fMin)/(ST.length-1);}; rC.addEventListener("pointerup",endR); rC.addEventListener("pointercancel",endR);
+      function drawR(dt){
+        if(tab!==1)return; const dpr=Math.min(devicePixelRatio||1,2),w=rC.clientWidth||320,h=rC.clientHeight||64;
+        if(rC.width!==Math.round(w*dpr)||rC.height!==Math.round(h*dpr)){rC.width=Math.round(w*dpr);rC.height=Math.round(h*dpr);}
+        rX.setTransform(dpr,0,0,dpr,0,0); rX.clearRect(0,0,w,h); rl.v+=(320*(rl.tu-rl.u)-20*rl.v)*dt; rl.u+=rl.v*dt;
+        const dk=root.getAttribute("data-theme")==="dark", acc=dk?"#56AEFF":"#0E6CD0", pad=26, span=w-pad*2, cy=25, cx=pad+rl.u*span, rx=27;
+        for(let i=0;i<=25;i++){const gx=pad+i/25*span,dx=gx-cx,nd=Math.abs(dx)/rx;let dx2=gx,tk=i%5===0?16:9;if(nd<1){dx2=cx+dx*(1+0.40*(1-nd*nd));tk*=1+0.38*Math.cos(nd*Math.PI*0.5);}rX.beginPath();rX.moveTo(dx2,cy-tk/2);rX.lineTo(dx2,cy+tk/2);rX.strokeStyle=nd<1?acc:(dk?"rgba(196,216,238,0.24)":"rgba(24,54,86,0.26)");rX.lineWidth=nd<1?1.8:1;rX.lineCap="round";rX.stroke();}
+        rX.font='500 10.5px "Noto Sans SC", "Source Han Sans SC", sans-serif'; rX.textAlign="center";
+        ST.forEach((m,i)=>{rX.fillStyle=m===fMin?acc:(dk?"rgba(186,204,224,0.42)":"rgba(44,62,80,0.46)");rX.fillText(`${m}m`,pad+i/(ST.length-1)*span,53);});
+        const st=1+Math.min(0.22,Math.abs(rl.v)*0.16);
+        rX.save(); rX.translate(cx,cy); rX.scale(st,1/Math.sqrt(st));
+        rX.shadowColor=dk?"rgba(0,0,0,0.52)":"rgba(18,104,188,0.26)"; rX.shadowBlur=12; rX.shadowOffsetY=4;
+        const lg=rX.createLinearGradient(0,-16,0,16); lg.addColorStop(0,dk?"rgba(216,236,255,0.28)":"rgba(255,255,255,0.88)"); lg.addColorStop(0.55,dk?"rgba(120,188,252,0.14)":"rgba(214,236,254,0.34)"); lg.addColorStop(1,dk?"rgba(192,226,255,0.24)":"rgba(255,255,255,0.82)");
+        rX.beginPath(); rX.roundRect(-rx,-16,rx*2,32,16); rX.fillStyle=lg; rX.fill();
+        rX.lineWidth=1.15; rX.strokeStyle=dk?"rgba(216,238,255,0.52)":"rgba(18,84,152,0.34)"; rX.stroke();
+        rX.restore();
+      }
+
+      const VS="卡片严格按 4 和 8 像素对齐，背景回到极轻的自然天光，再把晶莹的液态玻璃放回每一颗按键上，耐看又有记忆点。";
+      const vQ=document.getElementById("vQ"); let vTs=[];
+      function repV(){vTs.forEach(clearTimeout);vTs=[];vQ.textContent="";VS.split("").forEach((c,i)=>{const s=document.createElement("span");s.className="v-c";s.textContent=c;vQ.appendChild(s);vTs.push(setTimeout(()=>s.classList.add("in"),i*20));});}
+      function renN(){const b=document.getElementById("nBox");b.textContent="";notes.forEach(n=>{const r=document.createElement("div");r.className="n-row";const t=document.createElement("div");t.style.cssText="font-size:14px;font-weight:600;margin-bottom:4px;";t.textContent=n.t;const bd=document.createElement("div");bd.style.cssText="font-size:13px;line-height:1.5;color:var(--ink-2);";bd.textContent=n.b;const d=document.createElement("div");d.style.cssText="font-size:11px;color:var(--ink-3);margin-top:8px;";d.textContent=n.d;r.appendChild(t);r.appendChild(bd);r.appendChild(d);b.appendChild(r);});}
+      document.getElementById("btnRepV").addEventListener("click",repV);
+      document.getElementById("btnV2T").addEventListener("click",()=>{pTag="设计";pQ="q2";addT("核对 V5 双端液态玻璃按键与对齐");swTab(0);toast("已转为今日待办");});
+      document.getElementById("btnSaveN").addEventListener("click",()=>{const i=document.getElementById("noteInp"),v=i.value.trim();if(!v)return;notes.unshift({t:v.slice(0,14),b:v,d:`今天 ${hhmm()}`});i.value="";renN();});
+      const wC=document.getElementById("waveCanvas"), wX=wC.getContext("2d"); let wt=0;
+      function drawW(dt){if(tab!==2)return;wt+=dt*2.4;const dpr=Math.min(devicePixelRatio||1,2),w=wC.clientWidth||310,h=wC.clientHeight||36;if(wC.width!==Math.round(w*dpr)){wC.width=Math.round(w*dpr);wC.height=Math.round(h*dpr);}wX.setTransform(dpr,0,0,dpr,0,0);wX.clearRect(0,0,w,h);const dk=root.getAttribute("data-theme")==="dark",bs=44,st=w/bs;wX.fillStyle=dk?"rgba(122,192,255,0.52)":"rgba(14,108,208,0.44)";for(let i=0;i<bs;i++){const e=Math.sin(i/(bs-1)*Math.PI),bh=4+e*(10+12*Math.abs(Math.sin(i*0.4+wt)));wX.beginPath();wX.roundRect(i*st+st*0.3,(h-bh)/2,2.2,bh,1.1);wX.fill();}}
+
+      const SESS=[{h:"2.2 h",r:"09:00 – 11:15 · 早间写作",s:9,e:11.25},{h:"1.7 h",r:"14:00 – 15:40 · 视觉走查",s:14,e:15.67},{h:"1.3 h",r:"16:30 – 17:48 · 复盘整理",s:16.5,e:17.8}];
+      document.querySelectorAll("#sSeg .lg-seg-btn").forEach(b=>b.addEventListener("click",()=>{aS=Number(b.dataset.s);document.querySelectorAll("#sSeg .lg-seg-btn").forEach((x,i)=>x.classList.toggle("is-on",i===aS));sSeg.go(aS);}));
+      document.querySelectorAll("#mSeg .lg-seg-btn").forEach(b=>b.addEventListener("click",()=>{dM=b.dataset.m;document.querySelectorAll("#mSeg .lg-seg-btn").forEach(x=>x.classList.toggle("is-on",x.dataset.m===dM));document.getElementById("dHd").textContent=dM==="dial"?"24 小时表镜":"4-4-6 呼吸放松";mSeg.go(dM==="dial"?0:1);}));
+      const dC=document.getElementById("dialCanvas"), dX=dC.getContext("2d");
+      function drawD(dt){
+        if(tab!==3)return; const dpr=Math.min(devicePixelRatio||1,2),w=dC.clientWidth||310,h=dC.clientHeight||264;
+        if(dC.width!==Math.round(w*dpr)||dC.height!==Math.round(h*dpr)){dC.width=Math.round(w*dpr);dC.height=Math.round(h*dpr);}
+        dX.setTransform(dpr,0,0,dpr,0,0); dX.clearRect(0,0,w,h);
+        const dk=root.getAttribute("data-theme")==="dark", acc=dk?"#56AEFF":"#0E6CD0", cx=w/2, cy=h/2-6, R=90;
+        /* Soft feathered tinted caustic floor shadow below glass watch dome */
+        dX.save(); dX.translate(cx,cy+R+23); dX.scale(1,0.26);
+        const fg=dX.createRadialGradient(0,0,2,0,0,R*0.98);
+        fg.addColorStop(0,dk?"rgba(46,148,240,0.28)":"rgba(24,124,220,0.22)");
+        fg.addColorStop(0.45,dk?"rgba(24,158,128,0.12)":"rgba(18,148,126,0.10)");
+        fg.addColorStop(0.76,dk?"rgba(46,148,240,0.035)":"rgba(24,124,220,0.03)");
+        fg.addColorStop(1,"rgba(24,124,220,0)");
+        dX.beginPath(); dX.arc(0,0,R*0.98,0,Math.PI*2); dX.fillStyle=fg; dX.fill(); dX.restore();
+        /* Sculpted convex tinted crystal watch glass dome */
+        const dg=dX.createRadialGradient(cx-R*0.36,cy-R*0.38,6,cx,cy,R+12);
+        if(dk){dg.addColorStop(0,"rgba(220,240,255,0.14)");dg.addColorStop(0.55,"rgba(32,54,78,0.34)");dg.addColorStop(0.90,"rgba(76,158,236,0.22)");dg.addColorStop(1,"rgba(210,234,255,0.36)");}
+        else{dg.addColorStop(0,"rgba(255,255,255,0.92)");dg.addColorStop(0.58,"rgba(230,243,254,0.38)");dg.addColorStop(0.88,"rgba(182,222,250,0.34)");dg.addColorStop(1,"rgba(255,255,255,0.96)");}
+        dX.beginPath(); dX.arc(cx,cy,R+12,0,Math.PI*2); dX.fillStyle=dg; dX.fill();
+        dX.lineWidth=1.1; dX.strokeStyle=dk?"rgba(204,230,255,0.32)":"rgba(24,96,168,0.18)"; dX.stroke();
+        if(dM==="dial"){
+          for(let i=0;i<48;i++){const a=i/48*Math.PI*2-Math.PI/2,mj=i%12===0,md=i%2===0;dX.beginPath();dX.moveTo(cx+Math.cos(a)*(R+(mj?-4:md?0:3)),cy+Math.sin(a)*(R+(mj?-4:md?0:3)));dX.lineTo(cx+Math.cos(a)*(R+6),cy+Math.sin(a)*(R+6));dX.strokeStyle=mj?(dk?"rgba(226,240,255,0.56)":"rgba(20,44,70,0.48)"):(dk?"rgba(204,224,246,0.18)":"rgba(20,44,70,0.16)");dX.lineWidth=mj?1.5:0.9;dX.lineCap="round";dX.stroke();}
+          dX.font='500 10.5px "Noto Sans SC", "Source Han Sans SC", sans-serif'; dX.fillStyle=dk?"#A6B2C0":"#4E5B6B"; dX.textAlign="center"; dX.textBaseline="middle";
+          dX.fillText("00",cx,cy-R-22); dX.fillText("06",cx+R+23,cy); dX.fillText("12",cx,cy+R+22); dX.fillText("18",cx-R-23,cy);
+          dX.beginPath(); dX.arc(cx,cy,R-14,0,Math.PI*2); dX.strokeStyle=dk?"rgba(204,224,246,0.09)":"rgba(20,56,92,0.08)"; dX.lineWidth=7.5; dX.stroke();
+          SESS.forEach((s,i)=>{dX.beginPath();dX.arc(cx,cy,R-14,s.s/24*Math.PI*2-Math.PI/2,s.e/24*Math.PI*2-Math.PI/2);dX.strokeStyle=i===aS?acc:(dk?"rgba(190,218,244,0.24)":"rgba(20,76,132,0.22)");dX.lineWidth=i===aS?8:6.5;dX.lineCap="round";dX.stroke();});
+          dX.fillStyle=dk?"#F2F5F9":"#141B24"; dX.font='400 32px "Noto Sans SC", "Source Han Sans SC", sans-serif'; dX.fillText(SESS[aS].h,cx,cy-6);
+          dX.fillStyle=dk?"#A6B2C0":"#4E5B6B"; dX.font='400 11.5px "Noto Sans SC", "Source Han Sans SC", sans-serif'; dX.fillText(SESS[aS].r,cx,cy+20);
+        } else {
+          bt=(bt+dt)%14;
+          let ph="吸 气",p=0,seg=0,segP=0,rem=4,jade=0;
+          if(bt<4){ph="吸 气";seg=0;segP=bt/4;p=0.5-0.5*Math.cos(segP*Math.PI);rem=Math.ceil(4-bt);jade=segP*0.28;}
+          else if(bt<8){ph="屏 息";seg=1;segP=(bt-4)/4;p=1;rem=Math.ceil(8-bt);jade=0.28+segP*0.24;}
+          else{ph="呼 气";seg=2;segP=(bt-8)/6;p=0.5+0.5*Math.cos(segP*Math.PI);rem=Math.ceil(14-bt);jade=0.52+(1-p)*0.40;}
+          const segs=[[0,4],[4,8],[8,14]], gap=0.055, arcR=R+1;
+          segs.forEach(([s0,s1],i)=>{
+            const a0=s0/14*Math.PI*2-Math.PI/2+gap, a1=s1/14*Math.PI*2-Math.PI/2-gap;
+            dX.beginPath(); dX.arc(cx,cy,arcR,a0,a1);
+            dX.strokeStyle=dk?"rgba(204,226,248,0.10)":"rgba(20,64,110,0.075)";
+            dX.lineWidth=2.1; dX.lineCap="round"; dX.stroke();
+            const fillP=i<seg?1:i===seg?segP:0;
+            if(fillP>0.005){
+              const ae=a0+(a1-a0)*fillP;
+              dX.beginPath(); dX.arc(cx,cy,arcR,a0,ae);
+              dX.strokeStyle=i===2?(dk?"rgba(74,218,168,0.68)":"rgba(18,158,120,0.58)"):(dk?"rgba(104,186,255,0.72)":"rgba(22,126,228,0.60)");
+              dX.lineWidth=2.3; dX.lineCap="round"; dX.stroke();
+              if(i===seg){
+                const hx=cx+Math.cos(ae)*arcR, hy=cy+Math.sin(ae)*arcR;
+                const hg=dX.createRadialGradient(hx,hy,0,hx,hy,7);
+                hg.addColorStop(0,i===2?"rgba(32,188,140,0.45)":"rgba(46,154,250,0.45)");
+                hg.addColorStop(1,"rgba(46,154,250,0)");
+                dX.beginPath(); dX.arc(hx,hy,7,0,Math.PI*2); dX.fillStyle=hg; dX.fill();
+                dX.beginPath(); dX.arc(hx,hy,2.4,0,Math.PI*2); dX.fillStyle=dk?"#EAF6FF":"#FFFFFF"; dX.fill();
+              }
+            }
+          });
+          /* Layered feathered optical fluid veils (zero harsh wireframe circle) */
+          const baseR=R*(0.40+p*0.44), rot=bt*0.45;
+          const layers=[
+            {ang:rot, off:2.5+p*5.5, sc:1.06, c0:dk?[58,160,252,0.19*(1-jade*0.35)]:[42,148,246,0.18*(1-jade*0.35)], c1:[42,148,246,0]},
+            {ang:rot+2.094, off:2.5+p*5.5, sc:1.02, c0:dk?[42,208,162,0.13+jade*0.10]:[22,174,136,0.12+jade*0.09], c1:[22,174,136,0]},
+            {ang:rot+4.188, off:2+p*4.5, sc:0.96, c0:dk?[148,212,255,0.14]:[126,198,254,0.16], c1:[126,198,254,0]}
+          ];
+          layers.forEach(L=>{
+            const lx=cx+Math.cos(L.ang)*L.off, ly=cy+Math.sin(L.ang)*L.off, lr=baseR*L.sc;
+            const lg=dX.createRadialGradient(lx-lr*0.18,ly-lr*0.20,lr*0.04,lx,ly,lr);
+            lg.addColorStop(0,`rgba(${L.c0[0]},${L.c0[1]},${L.c0[2]},${(L.c0[3]*0.42).toFixed(3)})`);
+            lg.addColorStop(0.68,`rgba(${L.c0[0]},${L.c0[1]},${L.c0[2]},${L.c0[3].toFixed(3)})`);
+            lg.addColorStop(1,`rgba(${L.c1[0]},${L.c1[1]},${L.c1[2]},0)`);
+            dX.beginPath(); dX.arc(lx,ly,lr,0,Math.PI*2); dX.fillStyle=lg; dX.fill();
+          });
+          if(seg===1){
+            const rr=baseR*(0.88+segP*0.26), ra=(1-segP)*0.24;
+            dX.beginPath(); dX.arc(cx,cy,rr,0,Math.PI*2);
+            dX.strokeStyle=dk?`rgba(164,228,255,${ra.toFixed(3)})`:`rgba(32,146,226,${ra.toFixed(3)})`;
+            dX.lineWidth=1.0; dX.stroke();
+          }
+          /* Translucent central optical dewdrop core */
+          const coreR=baseR*0.76;
+          const cg=dX.createRadialGradient(cx-coreR*0.30,cy-coreR*0.34,2,cx,cy,coreR);
+          if(dk){
+            cg.addColorStop(0,"rgba(232,246,255,0.18)");
+            cg.addColorStop(0.62,"rgba(68,158,236,0.08)");
+            cg.addColorStop(0.92,"rgba(104,202,246,0.22)");
+            cg.addColorStop(1,"rgba(220,242,255,0.34)");
+          } else {
+            cg.addColorStop(0,"rgba(255,255,255,0.88)");
+            cg.addColorStop(0.58,"rgba(236,247,255,0.34)");
+            cg.addColorStop(0.88,"rgba(166,216,252,0.30)");
+            cg.addColorStop(1,"rgba(255,255,255,0.92)");
+          }
+          dX.beginPath(); dX.arc(cx,cy,coreR,0,Math.PI*2); dX.fillStyle=cg; dX.fill();
+          dX.lineWidth=0.75; dX.strokeStyle=dk?"rgba(196,232,255,0.26)":"rgba(42,134,214,0.16)"; dX.stroke();
+          dX.beginPath(); dX.arc(cx,cy,coreR-2.2,Math.PI*1.14,Math.PI*1.68);
+          dX.strokeStyle=dk?"rgba(236,248,255,0.42)":"rgba(255,255,255,0.92)"; dX.lineWidth=1.5; dX.lineCap="round"; dX.stroke();
+          /* Whisper-light typographic cue */
+          const segDur=segs[seg][1]-segs[seg][0], segT=bt-segs[seg][0];
+          const fade=Math.min(1,segT/0.40,(segDur-segT)/0.35);
+          dX.save(); dX.globalAlpha=0.35+0.65*fade; dX.textAlign="center"; dX.textBaseline="middle";
+          dX.fillStyle=dk?"rgba(234,244,254,0.88)":"rgba(20,52,84,0.72)";
+          dX.font='300 16.5px "Noto Sans SC", "Source Han Sans SC", sans-serif'; dX.fillText(ph,cx,cy-6);
+          dX.fillStyle=dk?"rgba(176,208,238,0.56)":"rgba(38,78,116,0.46)";
+          dX.font='400 11px "Noto Sans SC", "Source Han Sans SC", sans-serif'; dX.fillText(`${rem} s`,cx,cy+15);
+          dX.restore();
+        }
+        /* Top crystal rim specular arc */
+        dX.beginPath(); dX.arc(cx,cy,R+9.5,Math.PI*1.12,Math.PI*1.76); dX.strokeStyle=dk?"rgba(232,244,255,0.42)":"rgba(255,255,255,0.94)"; dX.lineWidth=2; dX.lineCap="round"; dX.stroke();
+      }
+
+      let lt=performance.now();
+      (function loop(n){const dt=Math.min(0.04,Math.max(0.004,(n-lt)/1000));lt=n;drawQ(dt);drawR(dt);drawW(dt);drawD(dt);requestAnimationFrame(loop);})(lt);
+      document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest(".lg-btn-accent,.lg-btn-clear");if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty("--mx",`${e.clientX-r.left}px`);el.style.setProperty("--my",`${e.clientY-r.top}px`);},{passive:true});
+      render(); renN(); repV(); sync();
+    })();
+  </script>
+</body>
+</html>
